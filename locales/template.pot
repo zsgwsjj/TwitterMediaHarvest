@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Project-Id-Version: twitter-media-harvest (4.5.15)\n"
-"POT-Creation-Date: 2026-12-21 05:43+0800\n"
+"POT-Creation-Date: 2026-12-24 07:14+0000\n"
 
 msgctxt "app"
 msgid "appDesc"
@@ -72,6 +72,32 @@ msgstr ""
 #: src/pages/hooks/useExtensionConflictDiagnostic.ts:316
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "Scan completed."
+msgstr ""
+
+#: src/contentScript/components/mediaPicker.ts:103
+#: src/contentScript/components/mediaPicker.ts:184
+msgctxt "mediaPicker"
+msgid "Cancel"
+msgstr ""
+
+#: src/contentScript/components/mediaPicker.ts:198
+msgctxt "mediaPicker"
+msgid "Deselect all"
+msgstr ""
+
+#: src/contentScript/components/mediaPicker.ts:202
+msgctxt "mediaPicker"
+msgid "Download"
+msgstr ""
+
+#: src/contentScript/components/mediaPicker.ts:199
+msgctxt "mediaPicker"
+msgid "Select all"
+msgstr ""
+
+#: src/contentScript/components/mediaPicker.ts:98
+msgctxt "mediaPicker"
+msgid "Select media to download"
 msgstr ""
 
 #: src/helpers/notificationConfig.ts:125
@@ -259,6 +285,16 @@ msgctxt "options:features"
 msgid "Auto-reveal sensitive content"
 msgstr ""
 
+#: src/pages/components/FeatureOptions.tsx:70
+msgctxt "options:features"
+msgid "Convert GIF to .gif"
+msgstr ""
+
+#: src/pages/components/FeatureOptions.tsx:71
+msgctxt "options:features"
+msgid "Convert X animated GIFs from MP4 into .gif files when downloading with the browser."
+msgstr ""
+
 #: src/pages/components/FeatureOptions.tsx:61
 msgctxt "options:features"
 msgid "Download the thumbnail when the media is video."
@@ -272,6 +308,16 @@ msgstr ""
 #: src/pages/components/FeatureOptions.tsx:53
 msgctxt "options:features"
 msgid "Keyboard shortcut"
+msgstr ""
+
+#: src/pages/components/FeatureOptions.tsx:80
+msgctxt "options:features"
+msgid "Select media before downloading"
+msgstr ""
+
+#: src/pages/components/FeatureOptions.tsx:81
+msgctxt "options:features"
+msgid "Show a picker to choose which images, videos, or GIFs to download when a post has multiple media items."
 msgstr ""
 
 #: src/pages/components/FeatureOptions.tsx:20

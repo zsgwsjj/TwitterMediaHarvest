@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: twitter-media-harvest (4.5.15)\n"
-"POT-Creation-Date: 2026-12-21 05:41+0800\n"
+"POT-Creation-Date: 2026-12-24 07:14+0000\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -82,6 +82,32 @@ msgstr "필요한 권한(관리)이 부여되지 않았습니다."
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "Scan completed."
 msgstr "스캔이 완료되었습니다."
+
+#: src/contentScript/components/mediaPicker.ts:103
+#: src/contentScript/components/mediaPicker.ts:184
+msgctxt "mediaPicker"
+msgid "Cancel"
+msgstr "취소"
+
+#: src/contentScript/components/mediaPicker.ts:198
+msgctxt "mediaPicker"
+msgid "Deselect all"
+msgstr "모두 선택 해제"
+
+#: src/contentScript/components/mediaPicker.ts:202
+msgctxt "mediaPicker"
+msgid "Download"
+msgstr "다운로드"
+
+#: src/contentScript/components/mediaPicker.ts:199
+msgctxt "mediaPicker"
+msgid "Select all"
+msgstr "모두 선택"
+
+#: src/contentScript/components/mediaPicker.ts:98
+msgctxt "mediaPicker"
+msgid "Select media to download"
+msgstr "다운로드할 미디어 선택"
 
 #: src/helpers/notificationConfig.ts:125
 msgctxt "notification:download"
@@ -276,6 +302,18 @@ msgctxt "options:features"
 msgid "Auto-reveal sensitive content"
 msgstr "민감한 콘텐츠 자동 표시"
 
+#: src/pages/components/FeatureOptions.tsx:70
+msgctxt "options:features"
+msgid "Convert GIF to .gif"
+msgstr "GIF를 .gif로 변환"
+
+#: src/pages/components/FeatureOptions.tsx:71
+msgctxt "options:features"
+msgid ""
+"Convert X animated GIFs from MP4 into .gif files when downloading with the "
+"browser."
+msgstr "브라우저로 다운로드할 때 X의 애니메이션 GIF를 MP4에서 .gif 파일로 변환합니다."
+
 #: src/pages/components/FeatureOptions.tsx:61
 msgctxt "options:features"
 msgid "Download the thumbnail when the media is video."
@@ -290,6 +328,18 @@ msgstr "비디오 썸네일 다운로드"
 msgctxt "options:features"
 msgid "Keyboard shortcut"
 msgstr "키보드 단축키"
+
+#: src/pages/components/FeatureOptions.tsx:80
+msgctxt "options:features"
+msgid "Select media before downloading"
+msgstr "다운로드 전 미디어 선택"
+
+#: src/pages/components/FeatureOptions.tsx:81
+msgctxt "options:features"
+msgid ""
+"Show a picker to choose which images, videos, or GIFs to download when a "
+"post has multiple media items."
+msgstr "게시물에 여러 미디어가 포함된 경우 다운로드할 이미지, 동영상 또는 GIF를 선택하는 목록을 표시합니다."
 
 #: src/pages/components/FeatureOptions.tsx:20
 msgctxt "options:features"
@@ -707,22 +757,22 @@ msgctxt "popup"
 msgid "Auto-Reveal NSFW"
 msgstr "민감 미디어 자동 표시"
 
-#: src/pages/app/Popup.tsx:210
+#: src/pages/app/Popup.tsx:211
 msgctxt "popup"
 msgid "Buy me a coffee!"
 msgstr "소주 한잔 사주세요!"
 
-#: src/pages/app/Popup.tsx:192
+#: src/pages/app/Popup.tsx:193
 msgctxt "popup"
 msgid "Changelog"
 msgstr "변경 기록"
 
-#: src/pages/app/Popup.tsx:122
+#: src/pages/app/Popup.tsx:119
 msgctxt "popup"
 msgid "Rate it"
 msgstr "평가하기"
 
-#: src/pages/app/Popup.tsx:129
+#: src/pages/app/Popup.tsx:130
 msgctxt "popup"
 msgid "Report issues"
 msgstr "문제 보고"

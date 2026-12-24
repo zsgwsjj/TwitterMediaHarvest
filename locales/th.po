@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: twitter-media-harvest (4.5.15)\n"
-"POT-Creation-Date: 2026-12-21 05:41+0800\n"
+"POT-Creation-Date: 2026-12-24 07:14+0000\n"
 "PO-Revision-Date: 2026-03-07 00:00+0000\n"
 "Last-Translator: Media Harvest Translators <>\n"
 "Language-Team: Thai\n"
@@ -83,6 +83,32 @@ msgstr "ไม่ได้รับสิทธิ์ที่จำเป็น
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "Scan completed."
 msgstr "การสแกนเสร็จสิ้น"
+
+#: src/contentScript/components/mediaPicker.ts:103
+#: src/contentScript/components/mediaPicker.ts:184
+msgctxt "mediaPicker"
+msgid "Cancel"
+msgstr "ยกเลิก"
+
+#: src/contentScript/components/mediaPicker.ts:198
+msgctxt "mediaPicker"
+msgid "Deselect all"
+msgstr "ยกเลิกการเลือกทั้งหมด"
+
+#: src/contentScript/components/mediaPicker.ts:202
+msgctxt "mediaPicker"
+msgid "Download"
+msgstr "ดาวน์โหลด"
+
+#: src/contentScript/components/mediaPicker.ts:199
+msgctxt "mediaPicker"
+msgid "Select all"
+msgstr "เลือกทั้งหมด"
+
+#: src/contentScript/components/mediaPicker.ts:98
+msgctxt "mediaPicker"
+msgid "Select media to download"
+msgstr "เลือกสื่อที่ต้องการดาวน์โหลด"
 
 #: src/helpers/notificationConfig.ts:125
 msgctxt "notification:download"
@@ -279,6 +305,18 @@ msgctxt "options:features"
 msgid "Auto-reveal sensitive content"
 msgstr "แสดงเนื้อหาที่ละเอียดอ่อนโดยอัตโนมัติ"
 
+#: src/pages/components/FeatureOptions.tsx:70
+msgctxt "options:features"
+msgid "Convert GIF to .gif"
+msgstr "แปลง GIF เป็น .gif"
+
+#: src/pages/components/FeatureOptions.tsx:71
+msgctxt "options:features"
+msgid ""
+"Convert X animated GIFs from MP4 into .gif files when downloading with the "
+"browser."
+msgstr "แปลง GIF เคลื่อนไหวของ X จาก MP4 เป็นไฟล์ .gif เมื่อดาวน์โหลดผ่านเบราว์เซอร์"
+
 #: src/pages/components/FeatureOptions.tsx:61
 msgctxt "options:features"
 msgid "Download the thumbnail when the media is video."
@@ -293,6 +331,20 @@ msgstr "ดาวน์โหลดภาพขนาดย่อของวิ
 msgctxt "options:features"
 msgid "Keyboard shortcut"
 msgstr "แป้นพิมพ์ลัด"
+
+#: src/pages/components/FeatureOptions.tsx:80
+msgctxt "options:features"
+msgid "Select media before downloading"
+msgstr "เลือกสื่อก่อนดาวน์โหลด"
+
+#: src/pages/components/FeatureOptions.tsx:81
+msgctxt "options:features"
+msgid ""
+"Show a picker to choose which images, videos, or GIFs to download when a "
+"post has multiple media items."
+msgstr ""
+"แสดงรายการให้เลือกรูปภาพ วิดีโอ หรือ GIF "
+"ที่ต้องการดาวน์โหลดเมื่อโพสต์มีสื่อหลายรายการ"
 
 #: src/pages/components/FeatureOptions.tsx:20
 msgctxt "options:features"
@@ -714,22 +766,22 @@ msgctxt "popup"
 msgid "Auto-Reveal NSFW"
 msgstr "แสดง 18+ ออโต้"
 
-#: src/pages/app/Popup.tsx:210
+#: src/pages/app/Popup.tsx:211
 msgctxt "popup"
 msgid "Buy me a coffee!"
 msgstr "เลี้ยงชาไทยสักแก้ว!"
 
-#: src/pages/app/Popup.tsx:192
+#: src/pages/app/Popup.tsx:193
 msgctxt "popup"
 msgid "Changelog"
 msgstr "บันทึกการเปลี่ยนแปลง"
 
-#: src/pages/app/Popup.tsx:122
+#: src/pages/app/Popup.tsx:119
 msgctxt "popup"
 msgid "Rate it"
 msgstr "ให้คะแนน"
 
-#: src/pages/app/Popup.tsx:129
+#: src/pages/app/Popup.tsx:130
 msgctxt "popup"
 msgid "Report issues"
 msgstr "รายงานปัญหา"

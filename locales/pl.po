@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: twitter-media-harvest (4.5.15)\n"
-"POT-Creation-Date: 2026-12-21 05:41+0800\n"
+"POT-Creation-Date: 2026-12-24 07:14+0000\n"
 "PO-Revision-Date: 2026-03-07 00:00+0000\n"
 "Last-Translator: Media Harvest Team\n"
 "Language-Team: Polish\n"
@@ -84,6 +84,32 @@ msgstr "Wymagane uprawnienie (zarządzanie) nie zostało przyznane."
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "Scan completed."
 msgstr "Skanowanie zakończone."
+
+#: src/contentScript/components/mediaPicker.ts:103
+#: src/contentScript/components/mediaPicker.ts:184
+msgctxt "mediaPicker"
+msgid "Cancel"
+msgstr "Anuluj"
+
+#: src/contentScript/components/mediaPicker.ts:198
+msgctxt "mediaPicker"
+msgid "Deselect all"
+msgstr "Odznacz wszystko"
+
+#: src/contentScript/components/mediaPicker.ts:202
+msgctxt "mediaPicker"
+msgid "Download"
+msgstr "Pobierz"
+
+#: src/contentScript/components/mediaPicker.ts:199
+msgctxt "mediaPicker"
+msgid "Select all"
+msgstr "Zaznacz wszystko"
+
+#: src/contentScript/components/mediaPicker.ts:98
+msgctxt "mediaPicker"
+msgid "Select media to download"
+msgstr "Wybierz media do pobrania"
 
 #: src/helpers/notificationConfig.ts:125
 msgctxt "notification:download"
@@ -288,6 +314,20 @@ msgctxt "options:features"
 msgid "Auto-reveal sensitive content"
 msgstr "Automatyczne pokazywanie treści wrażliwych"
 
+#: src/pages/components/FeatureOptions.tsx:70
+msgctxt "options:features"
+msgid "Convert GIF to .gif"
+msgstr "Konwertuj GIF do .gif"
+
+#: src/pages/components/FeatureOptions.tsx:71
+msgctxt "options:features"
+msgid ""
+"Convert X animated GIFs from MP4 into .gif files when downloading with the "
+"browser."
+msgstr ""
+"Konwertuje animowane GIF-y z X z formatu MP4 do plików .gif podczas "
+"pobierania przez przeglądarkę."
+
 #: src/pages/components/FeatureOptions.tsx:61
 msgctxt "options:features"
 msgid "Download the thumbnail when the media is video."
@@ -302,6 +342,20 @@ msgstr "Pobierz miniaturę wideo"
 msgctxt "options:features"
 msgid "Keyboard shortcut"
 msgstr "Skrót klawiszowy"
+
+#: src/pages/components/FeatureOptions.tsx:80
+msgctxt "options:features"
+msgid "Select media before downloading"
+msgstr "Wybierz media przed pobraniem"
+
+#: src/pages/components/FeatureOptions.tsx:81
+msgctxt "options:features"
+msgid ""
+"Show a picker to choose which images, videos, or GIFs to download when a "
+"post has multiple media items."
+msgstr ""
+"Wyświetla listę wyboru obrazów, filmów lub GIF-ów do pobrania, gdy wpis "
+"zawiera wiele plików multimedialnych."
 
 #: src/pages/components/FeatureOptions.tsx:20
 msgctxt "options:features"
@@ -731,22 +785,22 @@ msgctxt "popup"
 msgid "Auto-Reveal NSFW"
 msgstr "Pokazuj wrażliwe"
 
-#: src/pages/app/Popup.tsx:210
+#: src/pages/app/Popup.tsx:211
 msgctxt "popup"
 msgid "Buy me a coffee!"
 msgstr "Postaw mi kompot!"
 
-#: src/pages/app/Popup.tsx:192
+#: src/pages/app/Popup.tsx:193
 msgctxt "popup"
 msgid "Changelog"
 msgstr "Dziennik zmian"
 
-#: src/pages/app/Popup.tsx:122
+#: src/pages/app/Popup.tsx:119
 msgctxt "popup"
 msgid "Rate it"
 msgstr "Oceń"
 
-#: src/pages/app/Popup.tsx:129
+#: src/pages/app/Popup.tsx:130
 msgctxt "popup"
 msgid "Report issues"
 msgstr "Zgłoś błąd"

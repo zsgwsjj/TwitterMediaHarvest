@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: twitter-media-harvest (4.5.15)\n"
-"POT-Creation-Date: 2026-12-21 05:41+0800\n"
+"POT-Creation-Date: 2026-12-24 07:14+0000\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Elton Chou <plscd748@gmail.com>\n"
 "Language-Team: \n"
@@ -82,6 +82,32 @@ msgstr "無法取得所需的權限(管理)。"
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "Scan completed."
 msgstr "掃描已完成。"
+
+#: src/contentScript/components/mediaPicker.ts:103
+#: src/contentScript/components/mediaPicker.ts:184
+msgctxt "mediaPicker"
+msgid "Cancel"
+msgstr "取消"
+
+#: src/contentScript/components/mediaPicker.ts:198
+msgctxt "mediaPicker"
+msgid "Deselect all"
+msgstr "取消全選"
+
+#: src/contentScript/components/mediaPicker.ts:202
+msgctxt "mediaPicker"
+msgid "Download"
+msgstr "下載"
+
+#: src/contentScript/components/mediaPicker.ts:199
+msgctxt "mediaPicker"
+msgid "Select all"
+msgstr "全選"
+
+#: src/contentScript/components/mediaPicker.ts:98
+msgctxt "mediaPicker"
+msgid "Select media to download"
+msgstr "選擇要下載的媒體"
 
 #: src/helpers/notificationConfig.ts:125
 msgctxt "notification:download"
@@ -276,6 +302,18 @@ msgctxt "options:features"
 msgid "Auto-reveal sensitive content"
 msgstr "自動顯示敏感內容"
 
+#: src/pages/components/FeatureOptions.tsx:70
+msgctxt "options:features"
+msgid "Convert GIF to .gif"
+msgstr "將 GIF 轉換為 .gif"
+
+#: src/pages/components/FeatureOptions.tsx:71
+msgctxt "options:features"
+msgid ""
+"Convert X animated GIFs from MP4 into .gif files when downloading with the "
+"browser."
+msgstr "使用瀏覽器下載時，將 X 動圖從 MP4 轉換為 .gif 檔案。"
+
 #: src/pages/components/FeatureOptions.tsx:61
 msgctxt "options:features"
 msgid "Download the thumbnail when the media is video."
@@ -290,6 +328,18 @@ msgstr "下載影片縮圖"
 msgctxt "options:features"
 msgid "Keyboard shortcut"
 msgstr "鍵盤快捷鍵"
+
+#: src/pages/components/FeatureOptions.tsx:80
+msgctxt "options:features"
+msgid "Select media before downloading"
+msgstr "下載前選擇媒體"
+
+#: src/pages/components/FeatureOptions.tsx:81
+msgctxt "options:features"
+msgid ""
+"Show a picker to choose which images, videos, or GIFs to download when a "
+"post has multiple media items."
+msgstr "當貼文包含多張圖片、多個影片或 GIF 時，彈出清單供選擇要下載的項目。"
 
 #: src/pages/components/FeatureOptions.tsx:20
 msgctxt "options:features"
@@ -707,22 +757,22 @@ msgctxt "popup"
 msgid "Auto-Reveal NSFW"
 msgstr "自動顯示敏感內容"
 
-#: src/pages/app/Popup.tsx:210
+#: src/pages/app/Popup.tsx:211
 msgctxt "popup"
 msgid "Buy me a coffee!"
 msgstr "請開發者喝杯珍奶！"
 
-#: src/pages/app/Popup.tsx:192
+#: src/pages/app/Popup.tsx:193
 msgctxt "popup"
 msgid "Changelog"
 msgstr "更新日誌"
 
-#: src/pages/app/Popup.tsx:122
+#: src/pages/app/Popup.tsx:119
 msgctxt "popup"
 msgid "Rate it"
 msgstr "給評價"
 
-#: src/pages/app/Popup.tsx:129
+#: src/pages/app/Popup.tsx:130
 msgctxt "popup"
 msgid "Report issues"
 msgstr "回報錯誤"

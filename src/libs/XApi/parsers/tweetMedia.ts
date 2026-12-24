@@ -49,7 +49,7 @@ export const parseMedias = (medias: XApi.Media[]): MediaCollection => {
         mediaCollection.videos.push(
           new TweetMedia({
             index: videoIndex,
-            type: 'video',
+            type: media.type === 'animated_gif' ? 'gif' : 'video',
             url: url,
             available: videoAvailable,
             ...altTextProp(media),
@@ -67,12 +67,14 @@ export const parseMedias = (medias: XApi.Media[]): MediaCollection => {
 const altTextProp = (media: XApi.Media) =>
   media.ext_alt_text ? { altText: media.ext_alt_text } : {}
 
-const parseBestVideoVariant = (media: XApi.VideoMedia): string | undefined =>
-  media.video_info.variants
-    .filter(isMp4)
-    .reduce((prevVariant, currVariant) =>
-      currVariant?.bitrate >= prevVariant?.bitrate ? currVariant : prevVariant
-    ).url
+const parseBestVideoVariant = (media: XApi.VideoMedia): string | undefined => {
+  const mp4Variants = media.video_info?.variants?.filter(isMp4) ?? []
+  if (mp4Variants.length === 0) return undefined
+
+  return mp4Variants.reduce((prevVariant, currVariant) =>
+    currVariant.bitrate >= prevVariant.bitrate ? currVariant : prevVariant
+  ).url
+}
 
 const isVideoMedia = (media: XApi.Media): media is XApi.VideoMedia =>
   media.type === 'animated_gif' || media.type === 'video'

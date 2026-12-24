@@ -63,6 +63,9 @@ const mediaToTweetMediaType: Factory<
 
       case 'video':
         return 'video'
+
+      case 'gif':
+        return 'gif'
     }
   })
 

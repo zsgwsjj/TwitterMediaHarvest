@@ -16,6 +16,7 @@ import Joi from 'joi'
 type DownloadTweetMediaMessagePayload = {
   tweetId: string
   screenName: string
+  selectedMediaIds?: string[]
 }
 
 const payloadSchema: Joi.ObjectSchema<
@@ -28,6 +29,7 @@ const payloadSchema: Joi.ObjectSchema<
   payload: Joi.object<DownloadTweetMediaMessagePayload>({
     tweetId: Joi.string().required(),
     screenName: Joi.string().required(),
+    selectedMediaIds: Joi.array().items(Joi.string()).optional(),
   }).required(),
 })
 

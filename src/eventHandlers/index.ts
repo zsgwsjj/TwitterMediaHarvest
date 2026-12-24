@@ -23,3 +23,7 @@ export { syncClient } from './syncClient'
 export { warnInsufficientNativeSolutionQuota } from './warnInsufficientNativeSolutionQuota'
 export { updateSolutionQuota } from './updateSolutionQuota'
 export { openDiagnosticsPageInNewTab } from './openDiagnosticsPageInNewTab'
+export {
+  revokeConvertedGifUrl,
+  revokeFailedConvertedGifUrl,
+} from './revokeConvertedGifUrl'

@@ -8,6 +8,7 @@ import type { DomainEventPublisher } from '#domain/eventPublisher'
 import TweetApiFailed from '#domain/events/TweetApiFailed'
 import TweetParsingFailed from '#domain/events/TweetParsingFailed'
 import { tweetToDownloadHistory } from '#domain/factories/tweetToDownloadHistory'
+import { filterTweetMediaFilesBySelection } from '#domain/factories/tweetToSelectableMedias'
 import { tweetToAvailableTweetMediaFiles } from '#domain/factories/tweetToTweetMediaFiles'
 import { ICache } from '#domain/repositories/cache'
 import type { IDownloadHistoryRepository } from '#domain/repositories/downloadHistory'
@@ -16,6 +17,7 @@ import type {
   ISettingsVORepository,
 } from '#domain/repositories/settings'
 import type { AsyncUseCase } from '#domain/useCases/base'
+import type { ConvertGifUseCase } from '#domain/useCases/convertGif'
 import type {
   DownloadMediaFileCommand,
   DownloadMediaFileUseCaseBuilder,
@@ -46,6 +48,7 @@ import { metrics } from '@sentry/browser'
 type DownloadTweetMediaCommand = {
   tweetInfo: TweetInfo
   xTransactionIdProvider?: TransactionIdProvider
+  selectedMediaIds?: string[]
 }
 
 export type DownloaderBuilderMap = {
@@ -62,6 +65,7 @@ export type InfraProvider = {
   downloaderBuilder: DownloaderBuilderMap
   eventPublisher: DomainEventPublisher
   solutionProvider: () => FetchTweetSolution
+  gifConverter?: ConvertGifUseCase
 }
 
 export class DownloadTweetMedia implements AsyncUseCase<
@@ -73,9 +77,13 @@ export class DownloadTweetMedia implements AsyncUseCase<
   async process({
     tweetInfo,
     xTransactionIdProvider,
+    selectedMediaIds,
   }: DownloadTweetMediaCommand): Promise<boolean> {
     if (__METRICS__) metrics.count('usecase.downloadTweetMedia.invoked', 1)
-    const isSuccessDownloadFromCache = await this.downloadFromCache(tweetInfo)
+    const isSuccessDownloadFromCache = await this.downloadFromCache(
+      tweetInfo,
+      selectedMediaIds
+    )
     if (isSuccessDownloadFromCache) return this.successDownloadFromCache()
 
     if (__METRICS__) metrics.count('usecase.downloadTweetMedia.cacheMiss', 1)
@@ -108,7 +116,7 @@ export class DownloadTweetMedia implements AsyncUseCase<
 
     return isErrorResult(tweetResult)
       ? this.failDownload(tweetResult.error, tweetInfo)
-      : this.processDownload(tweetInfo, tweetResult.value)
+      : this.processDownload(tweetInfo, tweetResult.value, selectedMediaIds)
   }
 
   private async successDownloadFromCache(): Promise<boolean> {
@@ -116,7 +124,10 @@ export class DownloadTweetMedia implements AsyncUseCase<
     return true
   }
 
-  private async downloadFromCache(tweetInfo: TweetInfo): Promise<boolean> {
+  private async downloadFromCache(
+    tweetInfo: TweetInfo,
+    selectedMediaIds?: string[]
+  ): Promise<boolean> {
     const { value: tweet } = await this.infra.tweetCacheRepo.get(
       tweetInfo.tweetId
     )
@@ -126,14 +137,23 @@ export class DownloadTweetMedia implements AsyncUseCase<
       // eslint-disable-next-line no-console
       console.debug(`Get tweet from injection cache (id: ${tweet.id})`)
 
-    return this.processDownload(tweetInfo, tweet)
+    return this.processDownload(tweetInfo, tweet, selectedMediaIds)
   }
 
-  private async processDownload(tweetInfo: TweetInfo, tweet: Tweet) {
+  private async processDownload(
+    tweetInfo: TweetInfo,
+    tweet: Tweet,
+    selectedMediaIds?: string[]
+  ) {
     await this.saveDownloadHistory(tweetToDownloadHistory(tweet))
 
-    const downloader = await this.buildDownloader(tweetInfo)
-    const downloadCommands = await this.createDownloadCommands(tweet)
+    const downloadSettings = await this.infra.downloadSettingsRepo.get()
+    const downloader = this.buildDownloader(tweetInfo, downloadSettings)
+    const downloadCommands = await this.createDownloadCommands(
+      tweet,
+      downloadSettings.enableAria2,
+      selectedMediaIds
+    )
 
     await Promise.allSettled(
       downloadCommands.map(command => downloader.process(command))
@@ -152,16 +172,54 @@ export class DownloadTweetMedia implements AsyncUseCase<
     return downloader.isOk
   }
 
-  private async createDownloadCommands(tweet: Tweet) {
+  private async createDownloadCommands(
+    tweet: Tweet,
+    enableAria2: boolean,
+    selectedMediaIds?: string[]
+  ) {
     const filenameSetting = await this.infra.filenameSettingRepo.get()
-    const { includeVideoThumbnail } = await this.infra.featureSettingsRepo.get()
-    const thumbnaildShouldBeIncluded = (mediaFile: TweetMediaFile) =>
+    const { includeVideoThumbnail, convertGif } =
+      await this.infra.featureSettingsRepo.get()
+    const thumbnailShouldBeIncluded = (mediaFile: TweetMediaFile) =>
       includeVideoThumbnail || !mediaFile.isThumbnail
+    const shouldConvertGif = Boolean(
+      convertGif && !enableAria2 && this.infra.gifConverter
+    )
 
-    return tweetToAvailableTweetMediaFiles(tweet)
-      .filter(thumbnaildShouldBeIncluded)
-      .map(tweetMediaFileToDownloadTargetWithFilenameSettting(filenameSetting))
-      .map(downloadTargetToDownloadCommand)
+    const mediaFiles = filterTweetMediaFilesBySelection(
+      tweet,
+      tweetToAvailableTweetMediaFiles(tweet),
+      selectedMediaIds
+    ).filter(thumbnailShouldBeIncluded)
+
+    const targets = await Promise.all(
+      mediaFiles.map(async mediaFile => {
+        if (shouldConvertGif && mediaFile.isGif && this.infra.gifConverter) {
+          const sourceUrl = mediaFile.mapBy(props => props.source)
+          const converted = await this.infra.gifConverter.process({ sourceUrl })
+
+          if (isSuccessResult(converted)) {
+            return new DownloadTarget({
+              url: converted.value.url,
+              filename: filenameSetting.makeFilename(mediaFile.withExt('.gif')),
+            })
+          }
+
+          if (__DEV__)
+            // eslint-disable-next-line no-console
+            console.warn(
+              'Failed to convert GIF, falling back to MP4:',
+              converted.error
+            )
+        }
+
+        return tweetMediaFileToDownloadTargetWithFilenameSettting(
+          filenameSetting
+        )(mediaFile)
+      })
+    )
+
+    return targets.map(downloadTargetToDownloadCommand)
   }
 
   private async failDownload(
@@ -213,10 +271,10 @@ export class DownloadTweetMedia implements AsyncUseCase<
     }
   }
 
-  private async buildDownloader(tweetInfo: TweetInfo) {
-    const { enableAria2, askWhereToSave } =
-      await this.infra.downloadSettingsRepo.get()
-
+  private buildDownloader(
+    tweetInfo: TweetInfo,
+    { enableAria2, askWhereToSave }: DownloadSettings
+  ) {
     const buildDownloaderWith = enableAria2
       ? this.infra.downloaderBuilder.aria2
       : this.infra.downloaderBuilder.browser

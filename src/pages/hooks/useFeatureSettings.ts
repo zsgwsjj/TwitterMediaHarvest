@@ -9,7 +9,7 @@ import useSettingsStore from './useSettingsStore'
 import { useCallback } from 'react'
 
 type Toggler = Record<
-  'nsfw' | 'thumbnail' | 'keyboardShortcut',
+  'nsfw' | 'thumbnail' | 'keyboardShortcut' | 'convertGif' | 'selectMedia',
   () => Promise<void>
 >
 
@@ -42,12 +42,30 @@ const useFeatureSettings = (
     [featureSettings.keyboardShortcut, featureSettingsRepo]
   )
 
+  const toggleConvertGif = useCallback(
+    () =>
+      featureSettingsRepo.save({
+        convertGif: !featureSettings.convertGif,
+      }),
+    [featureSettings.convertGif, featureSettingsRepo]
+  )
+
+  const toggleSelectMedia = useCallback(
+    () =>
+      featureSettingsRepo.save({
+        selectMediaToDownload: !featureSettings.selectMediaToDownload,
+      }),
+    [featureSettings.selectMediaToDownload, featureSettingsRepo]
+  )
+
   return [
     featureSettings,
     {
       nsfw: toggleRevealNsfw,
       thumbnail: toggleThumbnail,
       keyboardShortcut: toggleKeyboardShortcut,
+      convertGif: toggleConvertGif,
+      selectMedia: toggleSelectMedia,
     },
   ]
 }

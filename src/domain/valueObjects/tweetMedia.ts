@@ -6,7 +6,7 @@
 import { ValueObject } from './base'
 
 export type TweetMediaProps = {
-  type: 'photo' | 'thumbnail' | 'video'
+  type: 'photo' | 'thumbnail' | 'video' | 'gif'
   index: number
   url: string
   available?: boolean
@@ -22,6 +22,10 @@ export class TweetMedia extends ValueObject<TweetMediaProps> {
     return this.props.type === 'video'
   }
 
+  get isGif() {
+    return this.props.type === 'gif'
+  }
+
   get isThumbnail() {
     return this.props.type === 'thumbnail'
   }
@@ -31,7 +35,7 @@ export class TweetMedia extends ValueObject<TweetMediaProps> {
   }
 
   getVariantUrl(variant: 'orig' | 'large' | 'medium' | 'small' | 'thumb') {
-    if (this.isVideo) return this.props.url
+    if (this.isVideo || this.isGif) return this.props.url
 
     const url = new URL(this.props.url)
     const lastSegment = url.pathname.split('.').pop()

@@ -4,6 +4,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 import { CheckDownloadWasTriggeredBySelf } from '#domain/useCases/checkDownloadWasTriggeredBySelf'
+import { BrowserConvertGif } from '#infra/useCases/browserConvertGif'
 import { BrowserDownloadFile } from '#infra/useCases/browserDownloadFile'
 import { NativeFetchTweetSolution } from '#infra/useCases/nativeFetchTweetSolution'
 import { SearchDownloadHistoryFromIDB } from '#infra/useCases/searchDownloadHistoryFromIDB'
@@ -20,6 +21,7 @@ export const searchTweetIdsByHashtags = new SearchTweetIdsByHashtagsFromIDB(
   downloadIDB
 )
 
+export const browserConvertGif = new BrowserConvertGif()
 export const browserDownloadFile = new BrowserDownloadFile()
 export const checkDownloadIsOwnBySelf = new CheckDownloadWasTriggeredBySelf(
   runtime.id

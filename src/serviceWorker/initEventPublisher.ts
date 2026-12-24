@@ -18,6 +18,8 @@ import {
   openTweetOfFailedDownloadInNewTab,
   recordDispatchedDownloadConfiguration,
   retryFailedDownload,
+  revokeConvertedGifUrl,
+  revokeFailedConvertedGifUrl,
   setMonitorUser,
   showClientInfoInConsole,
   showUpdateMessageInConsole,
@@ -29,6 +31,7 @@ import { getNotifier } from '#infra/browserNotifier'
 import { getEventPublisher } from '#infra/eventPublisher'
 import { BrowserDownloadMediaFile } from '#infra/useCases/browserDownloadMediaFile'
 import {
+  browserConvertGif,
   clientRepo,
   downloadRecordRepo,
   downloadRepo,
@@ -47,6 +50,10 @@ const initEventPublisher = (eventPublisher?: DomainEventPublisher) => {
   const notifier = getNotifier()
 
   const cleanDownloadRecord = cleanDownloadRecordHandler(downloadRecordRepo)
+  const revokeGifUrl = revokeConvertedGifUrl(
+    downloadRecordRepo,
+    browserConvertGif
+  )
   const increaseUsageStats = increaseUsageStatistics(
     usageStatisticsRepo,
     downloadRepo
@@ -74,10 +81,12 @@ const initEventPublisher = (eventPublisher?: DomainEventPublisher) => {
     .register('download:status:completed', [
       checkCompletedDownload(downloadRepo, downloadRecordRepo),
       increaseUsageStats,
+      revokeGifUrl,
       cleanDownloadRecord,
     ])
     .register('download:status:interrupted', [
       notifyDownloadInterrupted(notifier, downloadRecordRepo),
+      revokeGifUrl,
     ])
     .register('filename:overwritten', [
       notifyFilenameIsOverwritten(notifier, warningSettingsRepo),
@@ -111,7 +120,7 @@ const initEventPublisher = (eventPublisher?: DomainEventPublisher) => {
     )
     .register('client:synced', setUser)
     .register('download:status:failed:browser', [
-      // TODO: Handle brower download failed event
+      revokeFailedConvertedGifUrl(browserConvertGif),
     ])
     .register('tweetSolution:quota:insufficient', [
       warnInsufficientNativeSolutionQuota(solutionQuotaRepo, notifier),
