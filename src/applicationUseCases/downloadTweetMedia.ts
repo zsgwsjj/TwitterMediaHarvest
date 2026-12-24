@@ -16,6 +16,7 @@ import type {
   ISettingsVORepository,
 } from '#domain/repositories/settings'
 import type { AsyncUseCase } from '#domain/useCases/base'
+import type { ConvertGifUseCase } from '#domain/useCases/convertGif'
 import type {
   DownloadMediaFileCommand,
   DownloadMediaFileUseCaseBuilder,
@@ -62,6 +63,7 @@ export type InfraProvider = {
   downloaderBuilder: DownloaderBuilderMap
   eventPublisher: DomainEventPublisher
   solutionProvider: () => FetchTweetSolution
+  gifConverter?: ConvertGifUseCase
 }
 
 export class DownloadTweetMedia implements AsyncUseCase<
@@ -132,8 +134,12 @@ export class DownloadTweetMedia implements AsyncUseCase<
   private async processDownload(tweetInfo: TweetInfo, tweet: Tweet) {
     await this.saveDownloadHistory(tweetToDownloadHistory(tweet))
 
-    const downloader = await this.buildDownloader(tweetInfo)
-    const downloadCommands = await this.createDownloadCommands(tweet)
+    const downloadSettings = await this.infra.downloadSettingsRepo.get()
+    const downloader = this.buildDownloader(tweetInfo, downloadSettings)
+    const downloadCommands = await this.createDownloadCommands(
+      tweet,
+      downloadSettings.enableAria2
+    )
 
     await Promise.allSettled(
       downloadCommands.map(command => downloader.process(command))
@@ -152,16 +158,48 @@ export class DownloadTweetMedia implements AsyncUseCase<
     return downloader.isOk
   }
 
-  private async createDownloadCommands(tweet: Tweet) {
+  private async createDownloadCommands(tweet: Tweet, enableAria2: boolean) {
     const filenameSetting = await this.infra.filenameSettingRepo.get()
-    const { includeVideoThumbnail } = await this.infra.featureSettingsRepo.get()
-    const thumbnaildShouldBeIncluded = (mediaFile: TweetMediaFile) =>
+    const { includeVideoThumbnail, convertGif } =
+      await this.infra.featureSettingsRepo.get()
+    const thumbnailShouldBeIncluded = (mediaFile: TweetMediaFile) =>
       includeVideoThumbnail || !mediaFile.isThumbnail
+    const shouldConvertGif = Boolean(
+      convertGif && !enableAria2 && this.infra.gifConverter
+    )
 
-    return tweetToAvailableTweetMediaFiles(tweet)
-      .filter(thumbnaildShouldBeIncluded)
-      .map(tweetMediaFileToDownloadTargetWithFilenameSettting(filenameSetting))
-      .map(downloadTargetToDownloadCommand)
+    const mediaFiles = tweetToAvailableTweetMediaFiles(tweet).filter(
+      thumbnailShouldBeIncluded
+    )
+
+    const targets = await Promise.all(
+      mediaFiles.map(async mediaFile => {
+        if (shouldConvertGif && mediaFile.isGif && this.infra.gifConverter) {
+          const sourceUrl = mediaFile.mapBy(props => props.source)
+          const converted = await this.infra.gifConverter.process({ sourceUrl })
+
+          if (isSuccessResult(converted)) {
+            return new DownloadTarget({
+              url: converted.value.url,
+              filename: filenameSetting.makeFilename(mediaFile.withExt('.gif')),
+            })
+          }
+
+          if (__DEV__)
+            // eslint-disable-next-line no-console
+            console.warn(
+              'Failed to convert GIF, falling back to MP4:',
+              converted.error
+            )
+        }
+
+        return tweetMediaFileToDownloadTargetWithFilenameSettting(
+          filenameSetting
+        )(mediaFile)
+      })
+    )
+
+    return targets.map(downloadTargetToDownloadCommand)
   }
 
   private async failDownload(
@@ -213,10 +251,10 @@ export class DownloadTweetMedia implements AsyncUseCase<
     }
   }
 
-  private async buildDownloader(tweetInfo: TweetInfo) {
-    const { enableAria2, askWhereToSave } =
-      await this.infra.downloadSettingsRepo.get()
-
+  private buildDownloader(
+    tweetInfo: TweetInfo,
+    { enableAria2, askWhereToSave }: DownloadSettings
+  ) {
     const buildDownloaderWith = enableAria2
       ? this.infra.downloaderBuilder.aria2
       : this.infra.downloaderBuilder.browser

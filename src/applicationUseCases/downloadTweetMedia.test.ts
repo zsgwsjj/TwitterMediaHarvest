@@ -9,6 +9,7 @@ import {
 import { FilenameSetting } from '#domain/valueObjects/filenameSetting'
 import { Tweet } from '#domain/valueObjects/tweet'
 import { TweetInfo } from '#domain/valueObjects/tweetInfo'
+import { TweetMedia } from '#domain/valueObjects/tweetMedia'
 import { TweetUser } from '#domain/valueObjects/tweetUser'
 import AggregationToken from '#enums/AggregationToken'
 import PatternToken from '#enums/patternToken'
@@ -285,6 +286,161 @@ describe('DownloadTweetMedia', () => {
       expect(mockhistorySave).toHaveBeenCalledOnce()
       expect(mockSolutionProcess).not.toHaveBeenCalled()
       expect(mockCacheGet).toHaveBeenCalledOnce()
+    })
+
+    describe('GIF conversion', () => {
+      const makeMediaTweet = (mediaType: 'gif' | 'video') =>
+        new Tweet({
+          content: '',
+          id: '123',
+          createdAt: new Date(2026, 0, 1),
+          hashtags: [],
+          user: mockTweetUser,
+          images: [
+            TweetMedia.create({
+              index: 0,
+              type: 'thumbnail',
+              url: 'https://pbs.twimg.com/tweet_video_thumb/abc.jpg',
+            }),
+          ],
+          videos: [
+            TweetMedia.create({
+              index: 0,
+              type: mediaType,
+              url: 'https://video.twimg.com/tweet_video/abc.mp4',
+            }),
+          ],
+        })
+
+      it.each([
+        {
+          name: 'converts GIF to .gif when convertGif is enabled with browser downloader',
+          mediaType: 'gif' as const,
+          convertGif: true,
+          enableAria2: false,
+          convertResult: toSuccessResult({
+            url: 'blob:chrome-extension://id/converted-gif',
+          }),
+          expectConverterCalled: true,
+          expectedUrl: 'blob:chrome-extension://id/converted-gif',
+          expectedExt: '.gif',
+        },
+        {
+          name: 'falls back to .mp4 when GIF conversion fails',
+          mediaType: 'gif' as const,
+          convertGif: true,
+          enableAria2: false,
+          convertResult: toErrorResult(new Error('decode failed')),
+          expectConverterCalled: true,
+          expectedUrl: 'https://video.twimg.com/tweet_video/abc.mp4',
+          expectedExt: '.mp4',
+        },
+        {
+          name: 'downloads .mp4 directly when convertGif is disabled',
+          mediaType: 'gif' as const,
+          convertGif: false,
+          enableAria2: false,
+          convertResult: toSuccessResult({
+            url: 'blob:chrome-extension://id/unused',
+          }),
+          expectConverterCalled: false,
+          expectedUrl: 'https://video.twimg.com/tweet_video/abc.mp4',
+          expectedExt: '.mp4',
+        },
+        {
+          name: 'skips GIF conversion when Aria2 downloader is enabled',
+          mediaType: 'gif' as const,
+          convertGif: true,
+          enableAria2: true,
+          convertResult: toSuccessResult({
+            url: 'blob:chrome-extension://id/unused',
+          }),
+          expectConverterCalled: false,
+          expectedUrl: 'https://video.twimg.com/tweet_video/abc.mp4',
+          expectedExt: '.mp4',
+        },
+        {
+          name: 'does not convert regular videos when convertGif is enabled',
+          mediaType: 'video' as const,
+          convertGif: true,
+          enableAria2: false,
+          convertResult: toSuccessResult({
+            url: 'blob:chrome-extension://id/unused',
+          }),
+          expectConverterCalled: false,
+          expectedUrl: 'https://video.twimg.com/tweet_video/abc.mp4',
+          expectedExt: '.mp4',
+        },
+      ])(
+        '$name',
+        async ({
+          mediaType,
+          convertGif,
+          enableAria2,
+          convertResult,
+          expectConverterCalled,
+          expectedUrl,
+          expectedExt,
+        }) => {
+          const mockGifConverter = {
+            process: jest.fn().mockResolvedValue(convertResult),
+            revoke: jest.fn().mockResolvedValue(undefined),
+          }
+          const useCase = new DownloadTweetMedia({
+            downloadHistoryRepo: mockDownloadHistoryRepo,
+            filenameSettingRepo: mockFilenameSettingRepo,
+            downloadSettingsRepo: mockDownloadSettingsRepo,
+            featureSettingsRepo: mockFeatureSettingsRepo,
+            downloaderBuilder: mockDownloaderBuilder,
+            eventPublisher: mockEventPublisher,
+            tweetCacheRepo: mockTweetResponseCache,
+            solutionProvider: () => mockNativeFetchTweetSolution,
+            gifConverter: mockGifConverter,
+          })
+
+          jest
+            .spyOn(mockTweetResponseCache, 'get')
+            .mockResolvedValueOnce(toSuccessResult(makeMediaTweet(mediaType)))
+          jest.spyOn(mockDownloadHistoryRepo, 'save').mockResolvedValueOnce()
+          jest.spyOn(mockDownloadSettingsRepo, 'get').mockResolvedValueOnce({
+            ...generateDownloadSettings(),
+            enableAria2,
+            askWhereToSave: false,
+          })
+          jest.spyOn(mockFeatureSettingsRepo, 'get').mockResolvedValueOnce({
+            autoRevealNsfw: false,
+            includeVideoThumbnail: false,
+            keyboardShortcut: true,
+            convertGif,
+          })
+          jest
+            .spyOn(mockFilenameSettingRepo, 'get')
+            .mockResolvedValueOnce(_mockFilenameSetting)
+
+          const downloadSpy = jest
+            .spyOn(mockDownloadMediaFile, 'process')
+            .mockResolvedValue()
+
+          const result = await useCase.process({
+            tweetInfo: mockTweetInfo,
+            xTransactionIdProvider: mockXTransactionIdProvider,
+          })
+
+          expect(result).toBe(true)
+          expect(mockGifConverter.process).toHaveBeenCalledTimes(
+            expectConverterCalled ? 1 : 0
+          )
+          expect(downloadSpy).toHaveBeenCalledTimes(1)
+
+          const command = downloadSpy.mock.calls[0][0]
+          const targetProps = command.target.mapBy(props => ({
+            url: props.url,
+            filename: props.filename,
+          }))
+          expect(targetProps.url).toBe(expectedUrl)
+          expect(targetProps.filename.endsWith(expectedExt)).toBe(true)
+        }
+      )
     })
   })
 })

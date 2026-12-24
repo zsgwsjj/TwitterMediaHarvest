@@ -66,6 +66,16 @@ const FeatureOptions = ({ featureSettingsRepo }: FeatureOptionsProps) => {
         handleClick={toggler.thumbnail}
         testId="videoThumbnail-feature-switch"
       />
+      <RichFeatureSwitch
+        name={i18n('Convert GIF to .gif', 'options:features')}
+        desc={i18n(
+          'Convert X animated GIFs from MP4 into .gif files when downloading with the browser.',
+          'options:features'
+        )}
+        isOn={featureSettings.convertGif}
+        handleClick={toggler.convertGif}
+        testId="convertGif-feature-switch"
+      />
     </VStack>
   )
 }

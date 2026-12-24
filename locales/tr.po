@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: twitter-media-harvest (4.5.15)\n"
-"POT-Creation-Date: 2026-12-21 05:41+0800\n"
+"POT-Creation-Date: 2026-12-24 06:48+0000\n"
 "PO-Revision-Date: 2026-03-07 00:00+0000\n"
 "Last-Translator: Media Harvest Translators <>\n"
 "Language-Team: Turkish\n"
@@ -281,6 +281,20 @@ msgstr ""
 msgctxt "options:features"
 msgid "Auto-reveal sensitive content"
 msgstr "Hassas içeriği otomatik göster"
+
+#: src/pages/components/FeatureOptions.tsx:70
+msgctxt "options:features"
+msgid "Convert GIF to .gif"
+msgstr "GIF dosyalarını .gif olarak dönüştür"
+
+#: src/pages/components/FeatureOptions.tsx:71
+msgctxt "options:features"
+msgid ""
+"Convert X animated GIFs from MP4 into .gif files when downloading with the "
+"browser."
+msgstr ""
+"Tarayıcı ile indirirken X animasyonlu GIF dosyalarını MP4 biçiminden .gif "
+"dosyalarına dönüştürür."
 
 #: src/pages/components/FeatureOptions.tsx:61
 msgctxt "options:features"
@@ -723,22 +737,22 @@ msgctxt "popup"
 msgid "Auto-Reveal NSFW"
 msgstr "Oto. hassas göster"
 
-#: src/pages/app/Popup.tsx:210
+#: src/pages/app/Popup.tsx:211
 msgctxt "popup"
 msgid "Buy me a coffee!"
 msgstr "Bana bir çay ısmarla!"
 
-#: src/pages/app/Popup.tsx:192
+#: src/pages/app/Popup.tsx:193
 msgctxt "popup"
 msgid "Changelog"
 msgstr "Değişiklik Günlüğü"
 
-#: src/pages/app/Popup.tsx:122
+#: src/pages/app/Popup.tsx:119
 msgctxt "popup"
 msgid "Rate it"
 msgstr "Derecelendir"
 
-#: src/pages/app/Popup.tsx:129
+#: src/pages/app/Popup.tsx:130
 msgctxt "popup"
 msgid "Report issues"
 msgstr "Sorun bildir"

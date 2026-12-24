@@ -166,4 +166,45 @@ describe('unit test for tweet to tweet media files factory', () => {
 
     expect(tweetMediaFiles).toStrictEqual(expectedFiles)
   })
+
+  it('maps gif media to gif TweetMediaFile', () => {
+    const tweetUser = generateTweetUser()
+    const tweet = new Tweet({
+      content: '',
+      id: '1145141919810',
+      user: tweetUser,
+      createdAt: new Date(2026, 0, 1),
+      hashtags: [],
+      images: [
+        new TweetMedia({
+          index: 0,
+          type: 'thumbnail',
+          url: 'https://pbs.twimg.com/tweet_video_thumb/abc.jpg',
+        }),
+      ],
+      videos: [
+        new TweetMedia({
+          index: 0,
+          type: 'gif',
+          url: 'https://video.twimg.com/tweet_video/abc.mp4',
+        }),
+      ],
+    })
+
+    const files = tweetToAvailableTweetMediaFiles(tweet)
+    const gifFile = files.find(f => f.isGif)
+
+    expect(gifFile).toStrictEqual(
+      new TweetMediaFile({
+        createdAt: new Date(2026, 0, 1),
+        ext: '.mp4',
+        hash: 'abc',
+        serial: 1,
+        source: 'https://video.twimg.com/tweet_video/abc.mp4',
+        tweetId: '1145141919810',
+        tweetUser,
+        type: 'gif',
+      })
+    )
+  })
 })

@@ -40,6 +40,23 @@ describe('TweetMedia', () => {
     expect(result).toMatch(/media\/abc123\?format=jpg&name=medium$/)
   })
 
+  it('should identify gif type', () => {
+    const media = TweetMedia.create({
+      type: 'gif',
+      index: 0,
+      url: 'https://video.twimg.com/tweet_video/abc.mp4',
+    })
+    expect(media.isGif).toBe(true)
+    expect(media.isVideo).toBe(false)
+    expect(media.isThumbnail).toBe(false)
+  })
+
+  it('should get variant url for gif (no change)', () => {
+    const url = 'https://video.twimg.com/tweet_video/abc.mp4'
+    const media = TweetMedia.create({ type: 'gif', index: 0, url })
+    expect(media.getVariantUrl('orig')).toBe(url)
+  })
+
   it('should handle missing file extension (no change)', () => {
     const url = 'https://pbs.twimg.com/media/abc123'
     const media = TweetMedia.create({ type: 'photo', index: 0, url })

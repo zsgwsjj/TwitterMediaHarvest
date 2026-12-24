@@ -9,6 +9,8 @@ export const enum WebExtAction {
   CheckDownloadHistory = 'check-download-history',
   CaptureResponse = 'capture-response',
   RequestTransactionId = 'request-tx-id',
+  ConvertGif = 'convert-gif',
+  RevokeObjectUrl = 'revoke-object-url',
 }
 
 export type WebExtMessageObject<

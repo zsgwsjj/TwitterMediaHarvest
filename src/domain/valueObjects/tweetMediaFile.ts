@@ -7,7 +7,7 @@ import { ValueObject } from './base'
 import type { TweetUser } from './tweetUser'
 
 type TweetMediaFileProps = {
-  type: 'image' | 'thumbnail' | 'video'
+  type: 'image' | 'thumbnail' | 'video' | 'gif'
   tweetUser: TweetUser
   tweetId: string
   source: string
@@ -19,7 +19,7 @@ type TweetMediaFileProps = {
   hash: string
   /**
    * Start with '.'
-   * @example `.jpg`, `.png`, `.mp4`
+   * @example `.jpg`, `.png`, `.mp4`, `.gif`
    */
   ext: string
 }
@@ -29,8 +29,19 @@ export class TweetMediaFile extends ValueObject<TweetMediaFileProps> {
     return this.props.type === 'video'
   }
 
+  get isGif(): boolean {
+    return this.props.type === 'gif'
+  }
+
   get isThumbnail(): boolean {
     return this.props.type === 'thumbnail'
+  }
+
+  withExt(ext: string): TweetMediaFile {
+    return new TweetMediaFile({
+      ...this.props,
+      ext,
+    })
   }
 
   static create(props: TweetMediaFileProps) {

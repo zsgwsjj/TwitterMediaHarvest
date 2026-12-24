@@ -32,6 +32,7 @@ type FeatureSettings = {
   autoRevealNsfw: boolean
   includeVideoThumbnail: boolean
   keyboardShortcut: boolean
+  convertGif: boolean
 }
 
 type AggregationToken = '{account}' | '{accountId}'

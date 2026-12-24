@@ -352,3 +352,35 @@ describe('TweetResponseCache.evictExpired', () => {
     expect(keys).toHaveLength(0)
   })
 })
+
+describe('TweetResponseCache gif media support', () => {
+  it('saves and retrieves tweets containing gif media', async () => {
+    const fakeCache = new FakeCache()
+    const cache = new TestableTweetResponseCache(fakeCache)
+    const baseTweet = generateTweet()
+    const gifTweet = Tweet.create({
+      ...baseTweet.mapBy(props => props),
+      images: [
+        TweetMedia.create({
+          index: 0,
+          type: 'thumbnail',
+          url: 'https://pbs.twimg.com/tweet_video_thumb/sample.jpg',
+        }),
+      ],
+      videos: [
+        TweetMedia.create({
+          index: 0,
+          type: 'gif',
+          url: 'https://video.twimg.com/tweet_video/sample.mp4',
+        }),
+      ],
+    })
+
+    await expect(cache.save(gifTweet)).resolves.toBeUndefined()
+    const loaded = await cache.get(gifTweet.id)
+
+    expect(loaded.error).toBeUndefined()
+    expect(loaded.value?.videos).toHaveLength(1)
+    expect(loaded.value?.videos[0].isGif).toBe(true)
+  })
+})

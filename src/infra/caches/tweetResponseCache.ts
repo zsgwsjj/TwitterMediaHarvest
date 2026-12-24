@@ -15,7 +15,7 @@ import Joi from 'joi'
 
 const mediaPropsSchema: Joi.ObjectSchema<PropsOf<TweetMedia>> = Joi.object({
   index: Joi.number().required(),
-  type: Joi.valid('photo', 'thumbnail', 'video').required(),
+  type: Joi.valid('photo', 'thumbnail', 'video', 'gif').required(),
   url: Joi.string().required(),
   available: Joi.boolean().optional().default(true),
   altText: Joi.string().optional(),

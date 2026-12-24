@@ -8,6 +8,7 @@ import { Aria2DownloadMediaFile } from '#infra/useCases/aria2DownloadMediaFile'
 import { BrowserDownloadMediaFile } from '#infra/useCases/browserDownloadMediaFile'
 import { WebExtAction } from '#libs/webExtMessage'
 import {
+  browserConvertGif,
   downloadHistoryRepo,
   downloadSettingsRepo,
   featureSettingsRepo,
@@ -42,6 +43,7 @@ export const initMessageRouter = (router: MessageRouter): MessageRouter =>
         },
         tweetCacheRepo: tweetResponseCache,
         solutionProvider: () => nativeFetchTweetSolution,
+        gifConverter: browserConvertGif,
       })
     )
     .route(

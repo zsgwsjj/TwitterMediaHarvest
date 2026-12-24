@@ -58,7 +58,8 @@
     "*://api.twitter.com/*",
     "*://tweetdeck.twitter.com/*",
     "*://x.com/*",
-    "*://*.x.com/*"
+    "*://*.x.com/*",
+    "*://video.twimg.com/*"
   ],
   "permissions": [
     "downloads",
@@ -66,7 +67,8 @@
     "storage",
     "notifications",
     "unlimitedStorage",
-    "alarms"
+    "alarms",
+    "offscreen"
   ],
   "optional_permissions": ["management"],
   "web_accessible_resources": [
@@ -76,6 +78,6 @@
     }
   ],
   "content_security_policy": {
-    "extension_pages": "default-src 'self'; connect-src 'self' https://o1169684.ingest.sentry.io https://*.mediaharvest.app https://cognito-identity.ap-northeast-1.amazonaws.com https://x.com https://*.x.com; style-src https://fonts.googleapis.com 'unsafe-inline'; font-src https://fonts.gstatic.com; script-src 'self'; img-src 'self' https://placehold.co https://pbs.twimg.com;"
+    "extension_pages": "default-src 'self'; connect-src 'self' https://o1169684.ingest.sentry.io https://*.mediaharvest.app https://cognito-identity.ap-northeast-1.amazonaws.com https://x.com https://*.x.com https://video.twimg.com; style-src https://fonts.googleapis.com 'unsafe-inline'; font-src https://fonts.gstatic.com; script-src 'self'; img-src 'self' https://placehold.co https://pbs.twimg.com; media-src 'self' blob:;"
   }
 }

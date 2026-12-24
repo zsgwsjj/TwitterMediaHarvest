@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: twitter-media-harvest (4.5.15)\n"
-"POT-Creation-Date: 2026-12-21 05:41+0800\n"
+"POT-Creation-Date: 2026-12-24 06:48+0000\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -284,6 +284,20 @@ msgstr ""
 msgctxt "options:features"
 msgid "Auto-reveal sensitive content"
 msgstr "Tự động hiện nội dung nhạy cảm"
+
+#: src/pages/components/FeatureOptions.tsx:70
+msgctxt "options:features"
+msgid "Convert GIF to .gif"
+msgstr "Chuyển đổi GIF sang .gif"
+
+#: src/pages/components/FeatureOptions.tsx:71
+msgctxt "options:features"
+msgid ""
+"Convert X animated GIFs from MP4 into .gif files when downloading with the "
+"browser."
+msgstr ""
+"Chuyển đổi GIF động trên X từ MP4 sang tệp .gif khi tải xuống bằng trình "
+"duyệt."
 
 #: src/pages/components/FeatureOptions.tsx:61
 msgctxt "options:features"
@@ -722,22 +736,22 @@ msgctxt "popup"
 msgid "Auto-Reveal NSFW"
 msgstr "Tự động hiện NSFW"
 
-#: src/pages/app/Popup.tsx:210
+#: src/pages/app/Popup.tsx:211
 msgctxt "popup"
 msgid "Buy me a coffee!"
 msgstr "Mời tôi ly cà phê nhé!"
 
-#: src/pages/app/Popup.tsx:192
+#: src/pages/app/Popup.tsx:193
 msgctxt "popup"
 msgid "Changelog"
 msgstr "Nhật ký thay đổi"
 
-#: src/pages/app/Popup.tsx:122
+#: src/pages/app/Popup.tsx:119
 msgctxt "popup"
 msgid "Rate it"
 msgstr "Đánh giá"
 
-#: src/pages/app/Popup.tsx:129
+#: src/pages/app/Popup.tsx:130
 msgctxt "popup"
 msgid "Report issues"
 msgstr "Báo cáo sự cố"
