@@ -6,6 +6,7 @@
 
 export const enum WebExtAction {
   DownloadMedia = 'download-media',
+  GetTweetMedia = 'get-tweet-media',
   CheckDownloadHistory = 'check-download-history',
   CaptureResponse = 'capture-response',
   RequestTransactionId = 'request-tx-id',

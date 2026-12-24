@@ -412,6 +412,7 @@ describe('DownloadTweetMedia', () => {
             includeVideoThumbnail: false,
             keyboardShortcut: true,
             convertGif,
+            selectMediaToDownload: true,
           })
           jest
             .spyOn(mockFilenameSettingRepo, 'get')
@@ -441,6 +442,65 @@ describe('DownloadTweetMedia', () => {
           expect(targetProps.filename.endsWith(expectedExt)).toBe(true)
         }
       )
+
+      it('downloads only media matching selectedMediaIds when specified', async () => {
+        const multiTweet = new Tweet({
+          content: '',
+          id: '123',
+          createdAt: new Date(2026, 0, 1),
+          hashtags: [],
+          user: mockTweetUser,
+          images: [
+            TweetMedia.create({
+              index: 0,
+              type: 'photo',
+              url: 'https://pbs.twimg.com/media/first.jpg',
+            }),
+            TweetMedia.create({
+              index: 1,
+              type: 'photo',
+              url: 'https://pbs.twimg.com/media/second.jpg',
+            }),
+          ],
+          videos: [],
+        })
+
+        jest
+          .spyOn(mockTweetResponseCache, 'get')
+          .mockResolvedValueOnce(toSuccessResult(multiTweet))
+        jest.spyOn(mockDownloadHistoryRepo, 'save').mockResolvedValueOnce()
+        jest.spyOn(mockDownloadSettingsRepo, 'get').mockResolvedValueOnce({
+          ...generateDownloadSettings(),
+          enableAria2: false,
+          askWhereToSave: false,
+        })
+        jest.spyOn(mockFeatureSettingsRepo, 'get').mockResolvedValueOnce({
+          autoRevealNsfw: false,
+          includeVideoThumbnail: false,
+          keyboardShortcut: true,
+          convertGif: false,
+          selectMediaToDownload: true,
+        })
+        jest
+          .spyOn(mockFilenameSettingRepo, 'get')
+          .mockResolvedValueOnce(_mockFilenameSetting)
+
+        const downloadSpy = jest
+          .spyOn(mockDownloadMediaFile, 'process')
+          .mockResolvedValue()
+
+        const result = await downloadTweetMedia.process({
+          tweetInfo: mockTweetInfo,
+          selectedMediaIds: ['photo:1'],
+        })
+
+        expect(result).toBe(true)
+        expect(downloadSpy).toHaveBeenCalledTimes(1)
+        const downloadedUrl = downloadSpy.mock.calls[0][0].target.mapBy(
+          props => props.url
+        )
+        expect(downloadedUrl).toContain('second')
+      })
     })
   })
 })

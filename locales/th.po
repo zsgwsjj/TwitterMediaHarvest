@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: twitter-media-harvest (4.5.15)\n"
-"POT-Creation-Date: 2026-12-24 06:48+0000\n"
+"POT-Creation-Date: 2026-12-24 07:14+0000\n"
 "PO-Revision-Date: 2026-03-07 00:00+0000\n"
 "Last-Translator: Media Harvest Translators <>\n"
 "Language-Team: Thai\n"
@@ -83,6 +83,32 @@ msgstr "ไม่ได้รับสิทธิ์ที่จำเป็น
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "Scan completed."
 msgstr "การสแกนเสร็จสิ้น"
+
+#: src/contentScript/components/mediaPicker.ts:103
+#: src/contentScript/components/mediaPicker.ts:184
+msgctxt "mediaPicker"
+msgid "Cancel"
+msgstr "ยกเลิก"
+
+#: src/contentScript/components/mediaPicker.ts:198
+msgctxt "mediaPicker"
+msgid "Deselect all"
+msgstr "ยกเลิกการเลือกทั้งหมด"
+
+#: src/contentScript/components/mediaPicker.ts:202
+msgctxt "mediaPicker"
+msgid "Download"
+msgstr "ดาวน์โหลด"
+
+#: src/contentScript/components/mediaPicker.ts:199
+msgctxt "mediaPicker"
+msgid "Select all"
+msgstr "เลือกทั้งหมด"
+
+#: src/contentScript/components/mediaPicker.ts:98
+msgctxt "mediaPicker"
+msgid "Select media to download"
+msgstr "เลือกสื่อที่ต้องการดาวน์โหลด"
 
 #: src/helpers/notificationConfig.ts:125
 msgctxt "notification:download"
@@ -305,6 +331,20 @@ msgstr "ดาวน์โหลดภาพขนาดย่อของวิ
 msgctxt "options:features"
 msgid "Keyboard shortcut"
 msgstr "แป้นพิมพ์ลัด"
+
+#: src/pages/components/FeatureOptions.tsx:80
+msgctxt "options:features"
+msgid "Select media before downloading"
+msgstr "เลือกสื่อก่อนดาวน์โหลด"
+
+#: src/pages/components/FeatureOptions.tsx:81
+msgctxt "options:features"
+msgid ""
+"Show a picker to choose which images, videos, or GIFs to download when a "
+"post has multiple media items."
+msgstr ""
+"แสดงรายการให้เลือกรูปภาพ วิดีโอ หรือ GIF "
+"ที่ต้องการดาวน์โหลดเมื่อโพสต์มีสื่อหลายรายการ"
 
 #: src/pages/components/FeatureOptions.tsx:20
 msgctxt "options:features"

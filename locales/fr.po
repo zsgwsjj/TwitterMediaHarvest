@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: twitter-media-harvest (4.5.15)\n"
-"POT-Creation-Date: 2026-12-24 06:48+0000\n"
+"POT-Creation-Date: 2026-12-24 07:14+0000\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -84,6 +84,32 @@ msgstr "La permission requise (gestion) n'a pas été accordée."
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "Scan completed."
 msgstr "Analyse terminée."
+
+#: src/contentScript/components/mediaPicker.ts:103
+#: src/contentScript/components/mediaPicker.ts:184
+msgctxt "mediaPicker"
+msgid "Cancel"
+msgstr "Annuler"
+
+#: src/contentScript/components/mediaPicker.ts:198
+msgctxt "mediaPicker"
+msgid "Deselect all"
+msgstr "Tout désélectionner"
+
+#: src/contentScript/components/mediaPicker.ts:202
+msgctxt "mediaPicker"
+msgid "Download"
+msgstr "Télécharger"
+
+#: src/contentScript/components/mediaPicker.ts:199
+msgctxt "mediaPicker"
+msgid "Select all"
+msgstr "Tout sélectionner"
+
+#: src/contentScript/components/mediaPicker.ts:98
+msgctxt "mediaPicker"
+msgid "Select media to download"
+msgstr "Sélectionner les médias à télécharger"
 
 #: src/helpers/notificationConfig.ts:125
 msgctxt "notification:download"
@@ -316,6 +342,20 @@ msgstr "Télécharger la vignette vidéo"
 msgctxt "options:features"
 msgid "Keyboard shortcut"
 msgstr "Raccourci clavier"
+
+#: src/pages/components/FeatureOptions.tsx:80
+msgctxt "options:features"
+msgid "Select media before downloading"
+msgstr "Sélectionner les médias avant le téléchargement"
+
+#: src/pages/components/FeatureOptions.tsx:81
+msgctxt "options:features"
+msgid ""
+"Show a picker to choose which images, videos, or GIFs to download when a "
+"post has multiple media items."
+msgstr ""
+"Affiche un sélecteur pour choisir les images, vidéos ou GIF à télécharger "
+"lorsqu’une publication contient plusieurs médias."
 
 #: src/pages/components/FeatureOptions.tsx:20
 msgctxt "options:features"

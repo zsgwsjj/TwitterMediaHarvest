@@ -12,6 +12,7 @@ const defaultFeature: FeatureSettings = {
   includeVideoThumbnail: false,
   keyboardShortcut: true,
   convertGif: false,
+  selectMediaToDownload: true,
 }
 
 export class FeatureSettingsRepository implements ISettingsRepository<FeatureSettings> {

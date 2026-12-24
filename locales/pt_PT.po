@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: twitter-media-harvest (4.5.15)\n"
-"POT-Creation-Date: 2026-12-24 06:48+0000\n"
+"POT-Creation-Date: 2026-12-24 07:14+0000\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -85,6 +85,32 @@ msgstr "A permissão necessária (management) não foi concedida."
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "Scan completed."
 msgstr "Análise concluída."
+
+#: src/contentScript/components/mediaPicker.ts:103
+#: src/contentScript/components/mediaPicker.ts:184
+msgctxt "mediaPicker"
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: src/contentScript/components/mediaPicker.ts:198
+msgctxt "mediaPicker"
+msgid "Deselect all"
+msgstr "Desmarcar tudo"
+
+#: src/contentScript/components/mediaPicker.ts:202
+msgctxt "mediaPicker"
+msgid "Download"
+msgstr "Transferir"
+
+#: src/contentScript/components/mediaPicker.ts:199
+msgctxt "mediaPicker"
+msgid "Select all"
+msgstr "Selecionar tudo"
+
+#: src/contentScript/components/mediaPicker.ts:98
+msgctxt "mediaPicker"
+msgid "Select media to download"
+msgstr "Selecionar multimédia para transferir"
 
 #: src/helpers/notificationConfig.ts:125
 msgctxt "notification:download"
@@ -317,6 +343,20 @@ msgstr "Transferir miniatura do vídeo"
 msgctxt "options:features"
 msgid "Keyboard shortcut"
 msgstr "Atalho de teclado"
+
+#: src/pages/components/FeatureOptions.tsx:80
+msgctxt "options:features"
+msgid "Select media before downloading"
+msgstr "Selecionar multimédia antes de transferir"
+
+#: src/pages/components/FeatureOptions.tsx:81
+msgctxt "options:features"
+msgid ""
+"Show a picker to choose which images, videos, or GIFs to download when a "
+"post has multiple media items."
+msgstr ""
+"Mostra um seletor para escolher que imagens, vídeos ou GIFs transferir "
+"quando uma publicação tiver vários conteúdos multimédia."
 
 #: src/pages/components/FeatureOptions.tsx:20
 msgctxt "options:features"

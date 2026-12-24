@@ -6,8 +6,10 @@
 import {
   CheckDownloadHistoryMessage,
   DownloadTweetMediaMessage,
+  GetTweetMediaMessage,
   sendMessage,
 } from '#libs/webExtMessage'
+import { openMediaPicker } from '../components/mediaPicker'
 import { getTweetInfoFromArticleChildElement } from './article'
 
 type ButtonElement = HTMLElement
@@ -35,6 +37,11 @@ const setButtonStatus = (status: ButtonStatus) => (button: ButtonElement) => {
   return button
 }
 
+const restoreIdleStatus = (button: ButtonElement, wasDownloaded: boolean) => {
+  if (wasDownloaded) return setButtonStatus(ButtonStatus.Downloaded)(button)
+  return cleanButtonStatus(button)
+}
+
 const isDownloadingButton = (button: ButtonElement) =>
   button.classList.contains('downloading')
 
@@ -47,6 +54,7 @@ const buttonClickHandler = async (e: MouseEvent) => {
   if (!button) return
   if (isDownloadingButton(button)) return
 
+  const wasDownloaded = button.classList.contains(ButtonStatus.Downloaded)
   setButtonStatus(ButtonStatus.Downloading)(button)
   const { value, error } = getTweetInfoFromArticleChildElement(button)
   if (error) {
@@ -54,8 +62,30 @@ const buttonClickHandler = async (e: MouseEvent) => {
     console.error(error)
     return setButtonStatus(ButtonStatus.Error)(button)
   }
-  const message = new DownloadTweetMediaMessage(value.mapBy(props => props))
+
+  const tweetProps = value.mapBy(props => props)
+  let selectedMediaIds: string[] | undefined
+
   try {
+    const mediaResponse = await sendMessage(
+      new GetTweetMediaMessage(tweetProps)
+    )
+    if (
+      mediaResponse?.status === 'ok' &&
+      mediaResponse.payload.shouldPrompt &&
+      mediaResponse.payload.items.length > 1
+    ) {
+      restoreIdleStatus(button, wasDownloaded)
+      const picked = await openMediaPicker(mediaResponse.payload.items)
+      if (!picked || picked.length === 0) return
+      selectedMediaIds = picked
+      setButtonStatus(ButtonStatus.Downloading)(button)
+    }
+
+    const message = new DownloadTweetMediaMessage({
+      ...tweetProps,
+      ...(selectedMediaIds ? { selectedMediaIds } : {}),
+    })
     const response = await sendMessage(message)
     setButtonStatus(
       response?.status === 'ok' ? ButtonStatus.Success : ButtonStatus.Error

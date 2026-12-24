@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Add `Select media before downloading` option to Features, showing a picker to choose specific images, videos, or GIFs when a post contains multiple media items.
 - Add `Convert GIF to .gif` option to Features, so X animated GIFs can be converted from MP4 and downloaded as `.gif` files when using browser downloads.
 - Add `Known issues` link to the About page, so known bugs can be checked without a GitHub account.
 - Add UTC versions of the date and datetime options to `Filename pattern`, such as `Tweet Date (UTC)` and `Download Datetime (UTC)`, so filenames show the same time regardless of the computer's time zone.

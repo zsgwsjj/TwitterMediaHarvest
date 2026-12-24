@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: twitter-media-harvest (4.5.15)\n"
-"POT-Creation-Date: 2026-12-24 06:48+0000\n"
+"POT-Creation-Date: 2026-12-24 07:14+0000\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -83,6 +83,32 @@ msgstr "Izin yang diperlukan (management) tidak diberikan."
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "Scan completed."
 msgstr "Pemindaian selesai."
+
+#: src/contentScript/components/mediaPicker.ts:103
+#: src/contentScript/components/mediaPicker.ts:184
+msgctxt "mediaPicker"
+msgid "Cancel"
+msgstr "Batal"
+
+#: src/contentScript/components/mediaPicker.ts:198
+msgctxt "mediaPicker"
+msgid "Deselect all"
+msgstr "Batalkan semua pilihan"
+
+#: src/contentScript/components/mediaPicker.ts:202
+msgctxt "mediaPicker"
+msgid "Download"
+msgstr "Unduh"
+
+#: src/contentScript/components/mediaPicker.ts:199
+msgctxt "mediaPicker"
+msgid "Select all"
+msgstr "Pilih semua"
+
+#: src/contentScript/components/mediaPicker.ts:98
+msgctxt "mediaPicker"
+msgid "Select media to download"
+msgstr "Pilih media untuk diunduh"
 
 #: src/helpers/notificationConfig.ts:125
 msgctxt "notification:download"
@@ -311,6 +337,20 @@ msgstr "Unduh thumbnail video"
 msgctxt "options:features"
 msgid "Keyboard shortcut"
 msgstr "Pintasan keyboard"
+
+#: src/pages/components/FeatureOptions.tsx:80
+msgctxt "options:features"
+msgid "Select media before downloading"
+msgstr "Pilih media sebelum mengunduh"
+
+#: src/pages/components/FeatureOptions.tsx:81
+msgctxt "options:features"
+msgid ""
+"Show a picker to choose which images, videos, or GIFs to download when a "
+"post has multiple media items."
+msgstr ""
+"Tampilkan pemilih untuk menentukan gambar, video, atau GIF yang akan "
+"diunduh saat postingan memiliki beberapa media."
 
 #: src/pages/components/FeatureOptions.tsx:20
 msgctxt "options:features"

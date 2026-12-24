@@ -6,4 +6,5 @@ export const generateFeatureSettings = (): FeatureSettings => ({
   includeVideoThumbnail: faker.datatype.boolean(),
   keyboardShortcut: faker.datatype.boolean(),
   convertGif: faker.datatype.boolean(),
+  selectMediaToDownload: faker.datatype.boolean(),
 })

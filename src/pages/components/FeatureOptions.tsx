@@ -76,6 +76,16 @@ const FeatureOptions = ({ featureSettingsRepo }: FeatureOptionsProps) => {
         handleClick={toggler.convertGif}
         testId="convertGif-feature-switch"
       />
+      <RichFeatureSwitch
+        name={i18n('Select media before downloading', 'options:features')}
+        desc={i18n(
+          'Show a picker to choose which images, videos, or GIFs to download when a post has multiple media items.',
+          'options:features'
+        )}
+        isOn={featureSettings.selectMediaToDownload}
+        handleClick={toggler.selectMedia}
+        testId="selectMedia-feature-switch"
+      />
     </VStack>
   )
 }

@@ -19,6 +19,7 @@ import {
 import captureResponseHandler from './messageHandlers/captureResponse'
 import checkDownloadHistoryHandler from './messageHandlers/checkDownloadHistory'
 import downloadMessageHandler from './messageHandlers/downloadMediaHandler'
+import getTweetMediaHandler from './messageHandlers/getTweetMediaHandler'
 import { type MessageRouter } from './messageRouter'
 
 const eventPublisher = getEventPublisher()
@@ -44,6 +45,14 @@ export const initMessageRouter = (router: MessageRouter): MessageRouter =>
         tweetCacheRepo: tweetResponseCache,
         solutionProvider: () => nativeFetchTweetSolution,
         gifConverter: browserConvertGif,
+      })
+    )
+    .route(
+      WebExtAction.GetTweetMedia,
+      getTweetMediaHandler({
+        featureSettingsRepo,
+        tweetCacheRepo: tweetResponseCache,
+        solutionProvider: () => nativeFetchTweetSolution,
       })
     )
     .route(

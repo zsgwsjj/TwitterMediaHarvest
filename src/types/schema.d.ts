@@ -33,6 +33,7 @@ type FeatureSettings = {
   includeVideoThumbnail: boolean
   keyboardShortcut: boolean
   convertGif: boolean
+  selectMediaToDownload: boolean
 }
 
 type AggregationToken = '{account}' | '{accountId}'
