@@ -74,7 +74,7 @@ exports[`unit test for About component action button can clean cache 1`] = `
         <a
           class="chakra-link css-10iahqc"
           data-testid="information-link"
-          href="https://github.com/zsgwsjj/TwitterMediaHarvest"
+          href="https://github.com/zsgwsjj/XMediaHarvestPlus"
           rel="noopener"
           target="_blank"
         >
@@ -87,7 +87,7 @@ exports[`unit test for About component action button can clean cache 1`] = `
         <a
           class="chakra-link css-10iahqc"
           data-testid="information-link"
-          href="https://github.com/zsgwsjj/TwitterMediaHarvest/blob/main/PRIVACY_POLICY.md"
+          href="https://github.com/zsgwsjj/XMediaHarvestPlus/blob/main/PRIVACY_POLICY.md"
           rel="noopener"
           target="_blank"
         >
@@ -100,7 +100,7 @@ exports[`unit test for About component action button can clean cache 1`] = `
         <a
           class="chakra-link css-10iahqc"
           data-testid="information-link"
-          href="https://github.com/zsgwsjj/TwitterMediaHarvest/issues?q=is%3Aissue+is%3Aopen+label%3Abug"
+          href="https://github.com/zsgwsjj/XMediaHarvestPlus/issues?q=is%3Aissue+is%3Aopen+label%3Abug"
           rel="noopener"
           target="_blank"
         >
@@ -113,7 +113,7 @@ exports[`unit test for About component action button can clean cache 1`] = `
         <a
           class="chakra-link css-10iahqc"
           data-testid="information-link"
-          href="https://github.com/zsgwsjj/TwitterMediaHarvest/issues/new?template=bug_report.yml"
+          href="https://github.com/zsgwsjj/XMediaHarvestPlus/issues/new?template=bug_report.yml"
           rel="noopener"
           target="_blank"
         >
@@ -126,7 +126,7 @@ exports[`unit test for About component action button can clean cache 1`] = `
         <a
           class="chakra-link css-10iahqc"
           data-testid="information-link"
-          href="https://github.com/zsgwsjj/TwitterMediaHarvest/blob/main/CHANGELOG.md#undefined"
+          href="https://github.com/zsgwsjj/XMediaHarvestPlus/blob/main/CHANGELOG.md#undefined"
           rel="noopener"
           target="_blank"
         >
@@ -139,7 +139,7 @@ exports[`unit test for About component action button can clean cache 1`] = `
         <a
           class="chakra-link css-10iahqc"
           data-testid="information-link"
-          href="https://github.com/zsgwsjj/TwitterMediaHarvest"
+          href="https://github.com/zsgwsjj/XMediaHarvestPlus"
           rel="noopener"
           target="_blank"
         >
@@ -225,7 +225,7 @@ exports[`unit test for About component can render properly 1`] = `
         <a
           class="chakra-link css-10iahqc"
           data-testid="information-link"
-          href="https://github.com/zsgwsjj/TwitterMediaHarvest"
+          href="https://github.com/zsgwsjj/XMediaHarvestPlus"
           rel="noopener"
           target="_blank"
         >
@@ -238,7 +238,7 @@ exports[`unit test for About component can render properly 1`] = `
         <a
           class="chakra-link css-10iahqc"
           data-testid="information-link"
-          href="https://github.com/zsgwsjj/TwitterMediaHarvest/blob/main/PRIVACY_POLICY.md"
+          href="https://github.com/zsgwsjj/XMediaHarvestPlus/blob/main/PRIVACY_POLICY.md"
           rel="noopener"
           target="_blank"
         >
@@ -251,7 +251,7 @@ exports[`unit test for About component can render properly 1`] = `
         <a
           class="chakra-link css-10iahqc"
           data-testid="information-link"
-          href="https://github.com/zsgwsjj/TwitterMediaHarvest/issues?q=is%3Aissue+is%3Aopen+label%3Abug"
+          href="https://github.com/zsgwsjj/XMediaHarvestPlus/issues?q=is%3Aissue+is%3Aopen+label%3Abug"
           rel="noopener"
           target="_blank"
         >
@@ -264,7 +264,7 @@ exports[`unit test for About component can render properly 1`] = `
         <a
           class="chakra-link css-10iahqc"
           data-testid="information-link"
-          href="https://github.com/zsgwsjj/TwitterMediaHarvest/issues/new?template=bug_report.yml"
+          href="https://github.com/zsgwsjj/XMediaHarvestPlus/issues/new?template=bug_report.yml"
           rel="noopener"
           target="_blank"
         >
@@ -277,7 +277,7 @@ exports[`unit test for About component can render properly 1`] = `
         <a
           class="chakra-link css-10iahqc"
           data-testid="information-link"
-          href="https://github.com/zsgwsjj/TwitterMediaHarvest/blob/main/CHANGELOG.md#undefined"
+          href="https://github.com/zsgwsjj/XMediaHarvestPlus/blob/main/CHANGELOG.md#undefined"
           rel="noopener"
           target="_blank"
         >
@@ -290,7 +290,7 @@ exports[`unit test for About component can render properly 1`] = `
         <a
           class="chakra-link css-10iahqc"
           data-testid="information-link"
-          href="https://github.com/zsgwsjj/TwitterMediaHarvest"
+          href="https://github.com/zsgwsjj/XMediaHarvestPlus"
           rel="noopener"
           target="_blank"
         >

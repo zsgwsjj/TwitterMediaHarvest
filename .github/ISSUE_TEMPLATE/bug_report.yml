@@ -13,7 +13,7 @@ body:
     attributes:
       label: Known issues
       options:
-        - label: I have searched the [open issues](https://github.com/zsgwsjj/TwitterMediaHarvest/issues?q=is%3Aissue+is%3Aopen+label%3Abug) and this bug is not reported yet.
+        - label: I have searched the [open issues](https://github.com/zsgwsjj/XMediaHarvestPlus/issues?q=is%3Aissue+is%3Aopen+label%3Abug) and this bug is not reported yet.
           required: true
   - type: textarea
     id: description

@@ -1,6 +1,6 @@
 # X Media Harvest Plus
 
-[![CI](https://img.shields.io/github/actions/workflow/status/zsgwsjj/TwitterMediaHarvest/test.yml?branch=main&style=flat-square)](https://github.com/zsgwsjj/TwitterMediaHarvest/actions)
+[![CI](https://img.shields.io/github/actions/workflow/status/zsgwsjj/XMediaHarvestPlus/test.yml?branch=main&style=flat-square)](https://github.com/zsgwsjj/XMediaHarvestPlus/actions)
 [![License: MPL-2.0](https://img.shields.io/badge/License-MPL_2.0-brightgreen.svg?style=flat-square)](LICENSE)
 
 **一键下载 X (Twitter) 原图、高清视频与真 `.gif` 动图，支持多图/多视频/多 GIF 弹窗自由勾选。**
@@ -50,8 +50,8 @@
 ### 1. 克隆并构建
 
 ```sh
-git clone https://github.com/zsgwsjj/TwitterMediaHarvest.git
-cd TwitterMediaHarvest
+git clone https://github.com/zsgwsjj/XMediaHarvestPlus.git
+cd XMediaHarvestPlus
 
 # 生成环境变量配置（使用默认占位值即可本地运行）
 cp sample.env .env

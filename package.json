@@ -200,12 +200,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/zsgwsjj/TwitterMediaHarvest.git"
+    "url": "git+https://github.com/zsgwsjj/XMediaHarvestPlus.git"
   },
   "author": "zsgwsjj (based on Media Harvest by Elton H.Y. Chou)",
   "license": "MPL-2.0",
   "bugs": {
-    "url": "https://github.com/zsgwsjj/TwitterMediaHarvest/issues"
+    "url": "https://github.com/zsgwsjj/XMediaHarvestPlus/issues"
   },
   "workspaces": {
     "packages": [
@@ -215,6 +215,6 @@
       ".github/actions/*"
     ]
   },
-  "homepage": "https://github.com/zsgwsjj/TwitterMediaHarvest#readme",
+  "homepage": "https://github.com/zsgwsjj/XMediaHarvestPlus#readme",
   "packageManager": "yarn@4.9.1"
 }

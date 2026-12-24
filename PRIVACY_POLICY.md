@@ -36,4 +36,4 @@ We may update this Privacy Policy from time to time. We will notify you of any m
 
 ## Contact Us
 
-If you have any questions about this Privacy Policy, please open an issue at [GitHub Issues](https://github.com/zsgwsjj/TwitterMediaHarvest/issues).
+If you have any questions about this Privacy Policy, please open an issue at [GitHub Issues](https://github.com/zsgwsjj/XMediaHarvestPlus/issues).

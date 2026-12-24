@@ -65,7 +65,7 @@ export interface IssueEnv {
   os?: string
 }
 
-const REPO_URL = 'https://github.com/zsgwsjj/TwitterMediaHarvest'
+const REPO_URL = 'https://github.com/zsgwsjj/XMediaHarvestPlus'
 
 /** Prefill the bug report issue form; GitHub fills a field from the query param named by its id. */
 export const makeIssueReportUrl = ({

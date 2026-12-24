@@ -132,7 +132,7 @@ exports[`unit test for Popup app component can render properly 1`] = `
         <a
           class="chakra-link css-0"
           data-testid="reaction-github"
-          href="https://github.com/zsgwsjj/TwitterMediaHarvest"
+          href="https://github.com/zsgwsjj/XMediaHarvestPlus"
           target="_blank"
         >
           <div
@@ -177,7 +177,7 @@ exports[`unit test for Popup app component can render properly 1`] = `
         <a
           class="chakra-link css-0"
           data-testid="reaction-report"
-          href="https://github.com/zsgwsjj/TwitterMediaHarvest/issues?q=is%3Aissue+is%3Aopen+label%3Abug"
+          href="https://github.com/zsgwsjj/XMediaHarvestPlus/issues?q=is%3Aissue+is%3Aopen+label%3Abug"
           target="_blank"
         >
           <div
