@@ -121,7 +121,7 @@ const wrapButton = (mode: TweetMode) => (button: HTMLElement) =>
   pipe(
     createElementFromHTML(`
       <div class="harvester ${mode} ${isX() ? 'x' : ''}" data-testid="harvester-button" data-harvest-ref="U2FsdGVkX18434vXoO+1oS21I0YQm8zFX6xy775AvdCpmSEOQHO9ns7wa518zD8t">
-        <div aria-haspopup="true" aria-label="Media Harvest" role="button" data-focusable="true" tabindex="0" \
+        <div aria-haspopup="true" aria-label="X Media Harvest Plus" role="button" data-focusable="true" tabindex="0" \
         style="display: flex;justify-content: center;"></div>
       </div>
       `),

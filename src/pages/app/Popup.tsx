@@ -8,10 +8,9 @@ import { getText as i18n } from '#libs/i18n'
 import PopupFeatureBlock, {
   type PopupFeatureBlockProps,
 } from '#pages/components/PopupFeatureBlock'
-import useDrinkIcon from '#pages/hooks/useDrinkIcon'
 import useLocaleVariables from '#pages/hooks/useLocaleVariables'
 import useStatsStore from '#pages/hooks/useStatsStore'
-import Links, { UtmContent, UtmSource, withUtm } from '#pages/links'
+import Links from '#pages/links'
 import { createStatsStore } from '#pages/stores/StatsStore'
 import type { TestableComponent } from '#pages/types/props'
 import { getFullVersion } from '#utils/runtime'
@@ -107,16 +106,9 @@ const Reaction = (props: ReactionProps) => (
 const ReactionsBlock = () => {
   return (
     <Stack spacing={2} fontSize={'0.8em'}>
-      <Link
-        href={withUtm(Links.store, {
-          source: UtmSource.Popup,
-          content: UtmContent.RateButton,
-        })}
-        target="_blank"
-        data-testid="reaction-rate"
-      >
+      <Link href={Links.github} target="_blank" data-testid="reaction-github">
         <Reaction
-          name={i18n('Rate it', 'popup')}
+          name={i18n('Star on GitHub', 'popup')}
           iconColor={'brand.green'}
           icon={MdOutlineSentimentSatisfied}
         />
@@ -170,7 +162,6 @@ const versionName = 'v' + getFullVersion()
 const Footer = () => {
   const [info, setInfo] = useState(versionName)
   const resetInfo = useCallback(() => setInfo(versionName), [])
-  const drinkIcon = useDrinkIcon()
 
   return (
     <Flex
@@ -204,18 +195,6 @@ const Footer = () => {
         setInfo={setInfo}
         infoReseter={resetInfo}
         testId="footer-action-github"
-      />
-      <FooterActionButton
-        icon={drinkIcon}
-        label="Donate"
-        info={i18n('Buy me a coffee!', 'popup')}
-        link={withUtm(Links.koFi, {
-          source: UtmSource.Popup,
-          content: UtmContent.SupportButton,
-        })}
-        setInfo={setInfo}
-        infoReseter={resetInfo}
-        testId="footer-action-kofi"
       />
     </Flex>
   )

@@ -1,5 +1,4 @@
 import PACKAGE from './package.json' with { type: 'json' }
-import PublicKey from './public_key.json' with { type: 'json' }
 import baseConfig from './webpack.common.config.mjs'
 import {
   getTarget,
@@ -157,14 +156,6 @@ export default (env, argv) => {
                 manifest = appendDevelopmentManifestAttributes(manifest)
               }
 
-              if (isChrome && isProduction) {
-                manifest['key'] = PublicKey.chrome
-              }
-
-              if (isEdge && !isProduction) {
-                manifest['key'] = PublicKey.edge
-              }
-
               if (isChromium) {
                 manifest = appendChromiumMinimumVersion(manifest)
               }
@@ -174,19 +165,18 @@ export default (env, argv) => {
                   if (isSelfSign) {
                     manifest = appendFirefoxSpecificManifestAttributes(
                       manifest,
-                      'mediaharvest@mediaharvest.app',
-                      'https://release.mediaharvest.app/gecko/update.json'
+                      'x-media-harvest-plus@zsgwsjj'
                     )
                   } else {
                     manifest = appendFirefoxSpecificManifestAttributes(
                       manifest,
-                      'mediaharvest@addons.mozilla.org'
+                      'x-media-harvest-plus@addons.mozilla.org'
                     )
                   }
                 } else {
                   manifest = appendFirefoxSpecificManifestAttributes(
                     manifest,
-                    'mediaharvest@development'
+                    'x-media-harvest-plus@development'
                   )
                 }
               }

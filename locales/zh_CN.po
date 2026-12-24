@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: twitter-media-harvest (4.5.15)\n"
-"POT-Creation-Date: 2026-12-24 07:14+0000\n"
+"Project-Id-Version: x-media-harvest-plus (4.5.15)\n"
+"POT-Creation-Date: 2026-12-24 10:01+0000\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -17,7 +17,7 @@ msgstr "一键从 Twitter 或 TweetDeck 下载视频和图片。"
 
 msgctxt "app"
 msgid "appName"
-msgstr "Media Harvest : X（Twitter）多媒体下载器"
+msgstr "X Media Harvest Plus : X（Twitter）多媒体下载器"
 
 #: src/pages/hooks/useExtensionConflictDiagnostic.ts:452
 msgctxt "hook:useExtensionConflictDiagnostic"
@@ -353,25 +353,15 @@ msgid ""
 "blurred content automatically."
 msgstr "当推文被标记为敏感内容时，自动显示内容。"
 
-#: src/pages/components/FootBar.tsx:60
+#: src/pages/components/FootBar.tsx:37
 msgctxt "options:footBar:button"
-msgid "Buy me a coffee"
-msgstr "请开发者喝杯奶茶"
+msgid "Star on GitHub"
+msgstr "在 GitHub 上点 Star"
 
-#: src/pages/components/FootBar.tsx:42
-msgctxt "options:footBar:button"
-msgid "Rate it"
-msgstr "评价"
-
-#: src/pages/components/FootBar.tsx:26
+#: src/pages/components/FootBar.tsx:24
 msgctxt "options:footBar:text"
-msgid "Do you like Media Harvest?"
-msgstr "你喜欢 Media Harvest 吗？"
-
-#: src/pages/components/FootBar.tsx:45
-msgctxt "options:footBar:text"
-msgid "or"
-msgstr "或"
+msgid "Do you like X Media Harvest Plus?"
+msgstr "你喜欢 X Media Harvest Plus 吗？"
 
 #: src/pages/components/GeneralOptions.tsx:349
 msgctxt "options:general"
@@ -757,25 +747,20 @@ msgctxt "popup"
 msgid "Auto-Reveal NSFW"
 msgstr "自动显示敏感内容"
 
-#: src/pages/app/Popup.tsx:211
-msgctxt "popup"
-msgid "Buy me a coffee!"
-msgstr "请开发者喝杯奶茶！"
-
-#: src/pages/app/Popup.tsx:193
+#: src/pages/app/Popup.tsx:184
 msgctxt "popup"
 msgid "Changelog"
 msgstr "更新日志"
 
-#: src/pages/app/Popup.tsx:119
-msgctxt "popup"
-msgid "Rate it"
-msgstr "评价"
-
-#: src/pages/app/Popup.tsx:130
+#: src/pages/app/Popup.tsx:122
 msgctxt "popup"
 msgid "Report issues"
 msgstr "报告问题"
+
+#: src/pages/app/Popup.tsx:111
+msgctxt "popup"
+msgid "Star on GitHub"
+msgstr "在 GitHub 上点 Star"
 
 #: src/pages/components/PopupFeatureBlock.tsx:45
 msgctxt "popup"

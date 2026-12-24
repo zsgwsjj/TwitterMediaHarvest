@@ -1,6 +1,6 @@
-# Media Harvest Privacy Policy
+# X Media Harvest Plus Privacy Policy
 
-This Privacy Policy describes how Media Harvest ("we" or "us") collects, uses, and protects personal information that we collect through our Media Harvest application (the "App"). By using the App, you agree to the collection, use, and protection of your personal information as described in this Privacy Policy.
+This Privacy Policy describes how X Media Harvest Plus ("we" or "us") collects, uses, and protects personal information that we collect through our X Media Harvest Plus application (the "App"). By using the App, you agree to the collection, use, and protection of your personal information as described in this Privacy Policy.
 
 ## What information do we collect?
 
@@ -19,7 +19,6 @@ We may use your personal information for the following purposes:
 
 - To provide and improve the App
 - To personalize your experience with the App
-- To process your transactions and payments
 - To communicate with you about the App and updates
 - To comply with legal obligations
 
@@ -33,8 +32,8 @@ We take reasonable measures to protect the security of your personal information
 
 ## Updates to this Privacy Policy
 
-We may update this Privacy Policy from time to time. We will notify you of any material changes by posting the updated policy on our website or within the App.
+We may update this Privacy Policy from time to time. We will notify you of any material changes by posting the updated policy on our repository or within the App.
 
 ## Contact Us
 
-If you have any questions about this Privacy Policy, please contact us at [contact@mediaharvest.app](mailto:contact@mediaharvest.app).
+If you have any questions about this Privacy Policy, please open an issue at [GitHub Issues](https://github.com/zsgwsjj/TwitterMediaHarvest/issues).

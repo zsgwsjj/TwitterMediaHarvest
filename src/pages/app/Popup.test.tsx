@@ -3,7 +3,7 @@
  */
 import { MockFeatureSettingsRepository } from '#mocks/repositories/fetureSettings'
 import { MockUsageStatisticsRepository } from '#mocks/repositories/usageStatistics'
-import Links, { UtmContent, UtmSource, withUtm } from '#pages/links'
+import Links from '#pages/links'
 import { CHANGE_CRITERIAS } from '#pages/stores/StatsStore'
 import Popup from './Popup'
 import { faker } from '@faker-js/faker'
@@ -43,12 +43,9 @@ describe('unit test for Popup app component', () => {
     expect(runtime.openOptionsPage).toHaveBeenCalled()
 
     // Check reaction link.
-    expect(screen.getByTestId('reaction-rate')).toHaveAttribute(
+    expect(screen.getByTestId('reaction-github')).toHaveAttribute(
       'href',
-      withUtm(Links.store, {
-        source: UtmSource.Popup,
-        content: UtmContent.RateButton,
-      })
+      Links.github
     )
     expect(screen.getByTestId('reaction-report')).toHaveAttribute(
       'href',
@@ -67,22 +64,6 @@ describe('unit test for Popup app component', () => {
     })
     expect(screen.getByTestId('footer-info')).toHaveTextContent(
       new RegExp('changelog', 'i')
-    )
-
-    const footerActionKofi = screen.getByTestId('footer-action-kofi')
-    await act(async () => {
-      await user.hover(footerActionKofi)
-      await user.click(footerActionKofi)
-    })
-    expect(tabs.create).toHaveBeenLastCalledWith({
-      active: true,
-      url: withUtm(Links.koFi, {
-        source: UtmSource.Popup,
-        content: UtmContent.SupportButton,
-      }),
-    })
-    expect(screen.getByTestId('footer-info')).toHaveTextContent(
-      new RegExp('coffee', 'i')
     )
 
     const footerActionGithub = screen.getByTestId('footer-action-github')

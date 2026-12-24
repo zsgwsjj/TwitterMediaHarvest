@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: twitter-media-harvest (4.5.15)\n"
-"POT-Creation-Date: 2026-12-24 07:14+0000\n"
+"Project-Id-Version: x-media-harvest-plus (4.5.15)\n"
+"POT-Creation-Date: 2026-12-24 10:01+0000\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Elton Chou <plscd748@gmail.com>\n"
 "Language-Team: \n"
@@ -17,7 +17,7 @@ msgstr "Twitter や TweetDeck の動画と画像をワンクリックでダウ�
 
 msgctxt "app"
 msgid "appName"
-msgstr "Media Harvest : X (ツイッター) メディアダウンローダー"
+msgstr "X Media Harvest Plus : X (ツイッター) メディアダウンローダー"
 
 #: src/pages/hooks/useExtensionConflictDiagnostic.ts:452
 msgctxt "hook:useExtensionConflictDiagnostic"
@@ -353,25 +353,15 @@ msgid ""
 "blurred content automatically."
 msgstr "ツイートをセンシティブな内容として設定されている際、センシティブ内容を自動的に表示します。"
 
-#: src/pages/components/FootBar.tsx:60
+#: src/pages/components/FootBar.tsx:37
 msgctxt "options:footBar:button"
-msgid "Buy me a coffee"
-msgstr "抹茶を一杯おごって"
+msgid "Star on GitHub"
+msgstr "GitHub でスターを付ける"
 
-#: src/pages/components/FootBar.tsx:42
-msgctxt "options:footBar:button"
-msgid "Rate it"
-msgstr "評価する"
-
-#: src/pages/components/FootBar.tsx:26
+#: src/pages/components/FootBar.tsx:24
 msgctxt "options:footBar:text"
-msgid "Do you like Media Harvest?"
-msgstr "Media Harvest を気に入っていますか？"
-
-#: src/pages/components/FootBar.tsx:45
-msgctxt "options:footBar:text"
-msgid "or"
-msgstr "それとも"
+msgid "Do you like X Media Harvest Plus?"
+msgstr "X Media Harvest Plus を気に入りましたか？"
 
 #: src/pages/components/GeneralOptions.tsx:349
 msgctxt "options:general"
@@ -759,25 +749,20 @@ msgctxt "popup"
 msgid "Auto-Reveal NSFW"
 msgstr "NSFW 自動表示"
 
-#: src/pages/app/Popup.tsx:211
-msgctxt "popup"
-msgid "Buy me a coffee!"
-msgstr "抹茶一杯おごって！"
-
-#: src/pages/app/Popup.tsx:193
+#: src/pages/app/Popup.tsx:184
 msgctxt "popup"
 msgid "Changelog"
 msgstr "更新履歴"
 
-#: src/pages/app/Popup.tsx:119
-msgctxt "popup"
-msgid "Rate it"
-msgstr "評価する"
-
-#: src/pages/app/Popup.tsx:130
+#: src/pages/app/Popup.tsx:122
 msgctxt "popup"
 msgid "Report issues"
 msgstr "不具合を報告する"
+
+#: src/pages/app/Popup.tsx:111
+msgctxt "popup"
+msgid "Star on GitHub"
+msgstr "GitHub でスターを付ける"
 
 #: src/pages/components/PopupFeatureBlock.tsx:45
 msgctxt "popup"

@@ -6,19 +6,6 @@
 import { getFullVersion } from '#utils/runtime'
 import Browser from 'webextension-polyfill'
 
-const getStoreLink = () => {
-  switch (__BROWSER__) {
-    case 'firefox':
-      return 'https://addons.mozilla.org/firefox/addon/media-harvest/'
-
-    case 'edge':
-      return 'https://microsoftedge.microsoft.com/addons/detail/mmijhjnobkeodfgoobnlmnpjllmlibkb'
-
-    default:
-      return 'https://chrome.google.com/webstore/detail/hpcgabhdlnapolkkjpejieegfpehfdok'
-  }
-}
-
 const getAria2ExplorerLink = () => {
   switch (__BROWSER__) {
     case 'edge':
@@ -53,7 +40,7 @@ export interface UtmParams {
   content: UtmContent
 }
 
-/** Tag owned destinations (store, Ko-fi) for GA attribution; extension pages send no useful referrer. */
+/** Tag owned or partner destinations for attribution; extension pages send no useful referrer. */
 export const withUtm = (
   url: string,
   { source, medium = UtmMedium.Extension, content }: UtmParams
@@ -78,15 +65,15 @@ export interface IssueEnv {
   os?: string
 }
 
+const REPO_URL = 'https://github.com/zsgwsjj/TwitterMediaHarvest'
+
 /** Prefill the bug report issue form; GitHub fills a field from the query param named by its id. */
 export const makeIssueReportUrl = ({
   extensionVersion,
   browser,
   os,
 }: IssueEnv) => {
-  const u = new URL(
-    'https://github.com/EltonChou/TwitterMediaHarvest/issues/new'
-  )
+  const u = new URL(`${REPO_URL}/issues/new`)
   u.searchParams.set('template', 'bug_report.yml')
   for (const [field, value] of [
     [IssueField.ExtensionVersion, extensionVersion],
@@ -123,19 +110,15 @@ export const collectIssueEnv = async (): Promise<IssueEnv> => {
 }
 
 const Links = {
-  github: 'https://github.com/EltonChou/TwitterMediaHarvest',
-  koFi: 'https://ko-fi.com/eltonhy',
-  knownIssues:
-    'https://github.com/EltonChou/TwitterMediaHarvest/issues?q=is%3Aissue+is%3Aopen+label%3Abug',
+  github: REPO_URL,
+  knownIssues: `${REPO_URL}/issues?q=is%3Aissue+is%3Aopen+label%3Abug`,
   issues: makeIssueReportUrl({ extensionVersion: getFullVersion() }),
-  store: getStoreLink(),
   aria2Explorer: getAria2ExplorerLink(),
   changelog:
-    'https://github.com/EltonChou/TwitterMediaHarvest/blob/main/CHANGELOG.md#' +
+    `${REPO_URL}/blob/main/CHANGELOG.md#` +
     Browser.runtime.getManifest().version,
-  privacy:
-    'https://github.com/EltonChou/TwitterMediaHarvest/blob/main/PRIVACY_POLICY.md',
-  website: 'https://github.com/EltonChou/TwitterMediaHarvest',
+  privacy: `${REPO_URL}/blob/main/PRIVACY_POLICY.md`,
+  website: REPO_URL,
 }
 
 export default Links

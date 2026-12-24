@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: twitter-media-harvest (4.5.15)\n"
-"POT-Creation-Date: 2026-12-24 07:14+0000\n"
+"Project-Id-Version: x-media-harvest-plus (4.5.15)\n"
+"POT-Creation-Date: 2026-12-24 10:01+0000\n"
 "PO-Revision-Date: 2026-03-07 00:00+0000\n"
 "Last-Translator: Media Harvest Translators <>\n"
 "Language-Team: Turkish\n"
@@ -17,7 +17,7 @@ msgstr "Twitter veya TweetDeck'teki video ve resimleri tek tıkla indirin."
 
 msgctxt "app"
 msgid "appName"
-msgstr "Media Harvest : X (Twitter) Medya İndirici"
+msgstr "X Media Harvest Plus : X (Twitter) Medya İndirici"
 
 #: src/pages/hooks/useExtensionConflictDiagnostic.ts:452
 msgctxt "hook:useExtensionConflictDiagnostic"
@@ -365,25 +365,15 @@ msgstr ""
 "Tweet hassas içerik olarak işaretlendiğinde, bu özellik bulanık içeriği "
 "otomatik olarak gösterir."
 
-#: src/pages/components/FootBar.tsx:60
+#: src/pages/components/FootBar.tsx:37
 msgctxt "options:footBar:button"
-msgid "Buy me a coffee"
-msgstr "Bana bir çay ısmarla"
+msgid "Star on GitHub"
+msgstr "GitHub'da yıldızla"
 
-#: src/pages/components/FootBar.tsx:42
-msgctxt "options:footBar:button"
-msgid "Rate it"
-msgstr "Derecelendir"
-
-#: src/pages/components/FootBar.tsx:26
+#: src/pages/components/FootBar.tsx:24
 msgctxt "options:footBar:text"
-msgid "Do you like Media Harvest?"
-msgstr "Media Harvest'i beğeniyor musunuz?"
-
-#: src/pages/components/FootBar.tsx:45
-msgctxt "options:footBar:text"
-msgid "or"
-msgstr "veya"
+msgid "Do you like X Media Harvest Plus?"
+msgstr "X Media Harvest Plus hoşunuza gitti mi?"
 
 #: src/pages/components/GeneralOptions.tsx:349
 msgctxt "options:general"
@@ -777,25 +767,20 @@ msgctxt "popup"
 msgid "Auto-Reveal NSFW"
 msgstr "Oto. hassas göster"
 
-#: src/pages/app/Popup.tsx:211
-msgctxt "popup"
-msgid "Buy me a coffee!"
-msgstr "Bana bir çay ısmarla!"
-
-#: src/pages/app/Popup.tsx:193
+#: src/pages/app/Popup.tsx:184
 msgctxt "popup"
 msgid "Changelog"
 msgstr "Değişiklik Günlüğü"
 
-#: src/pages/app/Popup.tsx:119
-msgctxt "popup"
-msgid "Rate it"
-msgstr "Derecelendir"
-
-#: src/pages/app/Popup.tsx:130
+#: src/pages/app/Popup.tsx:122
 msgctxt "popup"
 msgid "Report issues"
 msgstr "Sorun bildir"
+
+#: src/pages/app/Popup.tsx:111
+msgctxt "popup"
+msgid "Star on GitHub"
+msgstr "GitHub'da yıldızla"
 
 #: src/pages/components/PopupFeatureBlock.tsx:45
 msgctxt "popup"

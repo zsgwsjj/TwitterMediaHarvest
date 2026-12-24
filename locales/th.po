@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: twitter-media-harvest (4.5.15)\n"
-"POT-Creation-Date: 2026-12-24 07:14+0000\n"
+"Project-Id-Version: x-media-harvest-plus (4.5.15)\n"
+"POT-Creation-Date: 2026-12-24 10:01+0000\n"
 "PO-Revision-Date: 2026-03-07 00:00+0000\n"
 "Last-Translator: Media Harvest Translators <>\n"
 "Language-Team: Thai\n"
@@ -18,7 +18,7 @@ msgstr "ดาวน์โหลดวิดีโอและรูปภาพ
 
 msgctxt "app"
 msgid "appName"
-msgstr "Media Harvest : X (Twitter) Media Downloader"
+msgstr "X Media Harvest Plus : X (Twitter) Media Downloader"
 
 #: src/pages/hooks/useExtensionConflictDiagnostic.ts:452
 msgctxt "hook:useExtensionConflictDiagnostic"
@@ -360,25 +360,15 @@ msgstr ""
 "เมื่อทวีตถูกตั้งค่าเป็นเนื้อหาละเอียดอ่อน "
 "ฟีเจอร์นี้จะแสดงเนื้อหาที่ซ่อนอยู่โดยอัตโนมัติ"
 
-#: src/pages/components/FootBar.tsx:60
+#: src/pages/components/FootBar.tsx:37
 msgctxt "options:footBar:button"
-msgid "Buy me a coffee"
-msgstr "เลี้ยงชาไทยสักแก้ว"
+msgid "Star on GitHub"
+msgstr "ให้ดาวบน GitHub"
 
-#: src/pages/components/FootBar.tsx:42
-msgctxt "options:footBar:button"
-msgid "Rate it"
-msgstr "ให้คะแนน"
-
-#: src/pages/components/FootBar.tsx:26
+#: src/pages/components/FootBar.tsx:24
 msgctxt "options:footBar:text"
-msgid "Do you like Media Harvest?"
-msgstr "คุณชอบ Media Harvest ไหม?"
-
-#: src/pages/components/FootBar.tsx:45
-msgctxt "options:footBar:text"
-msgid "or"
-msgstr "หรือ"
+msgid "Do you like X Media Harvest Plus?"
+msgstr "คุณชอบ X Media Harvest Plus ไหม?"
 
 #: src/pages/components/GeneralOptions.tsx:349
 msgctxt "options:general"
@@ -766,25 +756,20 @@ msgctxt "popup"
 msgid "Auto-Reveal NSFW"
 msgstr "แสดง 18+ ออโต้"
 
-#: src/pages/app/Popup.tsx:211
-msgctxt "popup"
-msgid "Buy me a coffee!"
-msgstr "เลี้ยงชาไทยสักแก้ว!"
-
-#: src/pages/app/Popup.tsx:193
+#: src/pages/app/Popup.tsx:184
 msgctxt "popup"
 msgid "Changelog"
 msgstr "บันทึกการเปลี่ยนแปลง"
 
-#: src/pages/app/Popup.tsx:119
-msgctxt "popup"
-msgid "Rate it"
-msgstr "ให้คะแนน"
-
-#: src/pages/app/Popup.tsx:130
+#: src/pages/app/Popup.tsx:122
 msgctxt "popup"
 msgid "Report issues"
 msgstr "รายงานปัญหา"
+
+#: src/pages/app/Popup.tsx:111
+msgctxt "popup"
+msgid "Star on GitHub"
+msgstr "ให้ดาวบน GitHub"
 
 #: src/pages/components/PopupFeatureBlock.tsx:45
 msgctxt "popup"

@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: twitter-media-harvest (4.5.15)\n"
-"POT-Creation-Date: 2026-12-24 07:14+0000\n"
+"Project-Id-Version: x-media-harvest-plus (4.5.15)\n"
+"POT-Creation-Date: 2026-12-24 10:01+0000\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Elton Chou <plscd748@gmail.com>\n"
 "Language-Team: \n"
@@ -17,7 +17,7 @@ msgstr "一鍵從 twitter 或 TweetDeck 下載影片和圖片。"
 
 msgctxt "app"
 msgid "appName"
-msgstr "Media Harvest : X (twitter) 多媒體下載器"
+msgstr "X Media Harvest Plus : X (twitter) 多媒體下載器"
 
 #: src/pages/hooks/useExtensionConflictDiagnostic.ts:452
 msgctxt "hook:useExtensionConflictDiagnostic"
@@ -353,25 +353,15 @@ msgid ""
 "blurred content automatically."
 msgstr "當推特內容被標註為敏感內容時，自動顯示內容。"
 
-#: src/pages/components/FootBar.tsx:60
+#: src/pages/components/FootBar.tsx:37
 msgctxt "options:footBar:button"
-msgid "Buy me a coffee"
-msgstr "請開發者喝杯珍奶"
+msgid "Star on GitHub"
+msgstr "在 GitHub 上點 Star"
 
-#: src/pages/components/FootBar.tsx:42
-msgctxt "options:footBar:button"
-msgid "Rate it"
-msgstr "給評價"
-
-#: src/pages/components/FootBar.tsx:26
+#: src/pages/components/FootBar.tsx:24
 msgctxt "options:footBar:text"
-msgid "Do you like Media Harvest?"
-msgstr "喜歡 Media Harvest 嗎？"
-
-#: src/pages/components/FootBar.tsx:45
-msgctxt "options:footBar:text"
-msgid "or"
-msgstr "或"
+msgid "Do you like X Media Harvest Plus?"
+msgstr "你喜歡 X Media Harvest Plus 嗎？"
 
 #: src/pages/components/GeneralOptions.tsx:349
 msgctxt "options:general"
@@ -757,25 +747,20 @@ msgctxt "popup"
 msgid "Auto-Reveal NSFW"
 msgstr "自動顯示敏感內容"
 
-#: src/pages/app/Popup.tsx:211
-msgctxt "popup"
-msgid "Buy me a coffee!"
-msgstr "請開發者喝杯珍奶！"
-
-#: src/pages/app/Popup.tsx:193
+#: src/pages/app/Popup.tsx:184
 msgctxt "popup"
 msgid "Changelog"
 msgstr "更新日誌"
 
-#: src/pages/app/Popup.tsx:119
-msgctxt "popup"
-msgid "Rate it"
-msgstr "給評價"
-
-#: src/pages/app/Popup.tsx:130
+#: src/pages/app/Popup.tsx:122
 msgctxt "popup"
 msgid "Report issues"
 msgstr "回報錯誤"
+
+#: src/pages/app/Popup.tsx:111
+msgctxt "popup"
+msgid "Star on GitHub"
+msgstr "在 GitHub 上點 Star"
 
 #: src/pages/components/PopupFeatureBlock.tsx:45
 msgctxt "popup"

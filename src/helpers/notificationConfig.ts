@@ -15,7 +15,7 @@ import {
 import type { Notifications } from 'webextension-polyfill'
 import Browser from 'webextension-polyfill'
 
-const NOTIFICATION_CONTEXT_MESSAGE = 'Media Harvest'
+const NOTIFICATION_CONTEXT_MESSAGE = 'X Media Harvest Plus'
 
 const enum TemplateType {
   Basic = 'basic',

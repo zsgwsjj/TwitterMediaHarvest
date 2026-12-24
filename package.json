@@ -1,8 +1,8 @@
 {
-  "name": "twitter-media-harvest",
+  "name": "x-media-harvest-plus",
   "version": "4.5.15",
   "type": "module",
-  "description": "The easiest way to get media from twitter-timeline.",
+  "description": "X (Twitter) media downloader with local GIF conversion and multi-media picker — enhanced fork of Media Harvest.",
   "engines": {
     "node": ">=24"
   },
@@ -200,12 +200,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/EltonChou/TwitterMediaHarvest.git"
+    "url": "git+https://github.com/zsgwsjj/TwitterMediaHarvest.git"
   },
-  "author": "Elton H.Y. Chou",
+  "author": "zsgwsjj (based on Media Harvest by Elton H.Y. Chou)",
   "license": "MPL-2.0",
   "bugs": {
-    "url": "https://github.com/EltonChou/TwitterMediaHarvest/issues"
+    "url": "https://github.com/zsgwsjj/TwitterMediaHarvest/issues"
   },
   "workspaces": {
     "packages": [
@@ -215,6 +215,6 @@
       ".github/actions/*"
     ]
   },
-  "homepage": "https://github.com/EltonChou/TwitterMediaHarvest#readme",
+  "homepage": "https://github.com/zsgwsjj/TwitterMediaHarvest#readme",
   "packageManager": "yarn@4.9.1"
 }

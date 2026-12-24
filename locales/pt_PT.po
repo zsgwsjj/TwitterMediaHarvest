@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: twitter-media-harvest (4.5.15)\n"
-"POT-Creation-Date: 2026-12-24 07:14+0000\n"
+"Project-Id-Version: x-media-harvest-plus (4.5.15)\n"
+"POT-Creation-Date: 2026-12-24 10:01+0000\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -18,7 +18,7 @@ msgstr "Transfira vídeos e imagens do twitter ou do TweetDeck com apenas um cli
 
 msgctxt "app"
 msgid "appName"
-msgstr "Media Harvest : Transferidor de multimédia do X (twitter)"
+msgstr "X Media Harvest Plus : Transferidor de multimédia do X (twitter)"
 
 #: src/pages/hooks/useExtensionConflictDiagnostic.ts:452
 msgctxt "hook:useExtensionConflictDiagnostic"
@@ -372,25 +372,15 @@ msgstr ""
 "Quando o tweet está marcado como conteúdo sensível, esta funcionalidade "
 "pode mostrar automaticamente o conteúdo desfocado."
 
-#: src/pages/components/FootBar.tsx:60
+#: src/pages/components/FootBar.tsx:37
 msgctxt "options:footBar:button"
-msgid "Buy me a coffee"
-msgstr "Paga-me uma bica"
+msgid "Star on GitHub"
+msgstr "Dar estrela no GitHub"
 
-#: src/pages/components/FootBar.tsx:42
-msgctxt "options:footBar:button"
-msgid "Rate it"
-msgstr "Avaliar"
-
-#: src/pages/components/FootBar.tsx:26
+#: src/pages/components/FootBar.tsx:24
 msgctxt "options:footBar:text"
-msgid "Do you like Media Harvest?"
-msgstr "Gosta do Media Harvest?"
-
-#: src/pages/components/FootBar.tsx:45
-msgctxt "options:footBar:text"
-msgid "or"
-msgstr "ou"
+msgid "Do you like X Media Harvest Plus?"
+msgstr "Gosta do X Media Harvest Plus?"
 
 #: src/pages/components/GeneralOptions.tsx:349
 msgctxt "options:general"
@@ -786,25 +776,20 @@ msgctxt "popup"
 msgid "Auto-Reveal NSFW"
 msgstr "Revelar NSFW automaticamente"
 
-#: src/pages/app/Popup.tsx:211
-msgctxt "popup"
-msgid "Buy me a coffee!"
-msgstr "Paga-me uma bica!"
-
-#: src/pages/app/Popup.tsx:193
+#: src/pages/app/Popup.tsx:184
 msgctxt "popup"
 msgid "Changelog"
 msgstr "Registo de alterações"
 
-#: src/pages/app/Popup.tsx:119
-msgctxt "popup"
-msgid "Rate it"
-msgstr "Avaliar"
-
-#: src/pages/app/Popup.tsx:130
+#: src/pages/app/Popup.tsx:122
 msgctxt "popup"
 msgid "Report issues"
 msgstr "Comunicar problemas"
+
+#: src/pages/app/Popup.tsx:111
+msgctxt "popup"
+msgid "Star on GitHub"
+msgstr "Dar estrela no GitHub"
 
 #: src/pages/components/PopupFeatureBlock.tsx:45
 msgctxt "popup"

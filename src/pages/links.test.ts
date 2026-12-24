@@ -16,10 +16,10 @@ describe('withUtm', () => {
   it.each([
     {
       name: 'url without query',
-      url: 'https://ko-fi.com/eltonhy',
+      url: 'https://github.com/zsgwsjj/TwitterMediaHarvest',
       medium: UtmMedium.Extension,
       expected:
-        'https://ko-fi.com/eltonhy?utm_source=popup&utm_medium=extension&utm_content=support-btn',
+        'https://github.com/zsgwsjj/TwitterMediaHarvest?utm_source=popup&utm_medium=extension&utm_content=support-btn',
     },
     {
       name: 'url with existing query',
@@ -37,10 +37,10 @@ describe('withUtm', () => {
     },
     {
       name: 'omitted medium (defaults to extension)',
-      url: 'https://ko-fi.com/eltonhy',
+      url: 'https://github.com/zsgwsjj/TwitterMediaHarvest',
       medium: undefined,
       expected:
-        'https://ko-fi.com/eltonhy?utm_source=popup&utm_medium=extension&utm_content=support-btn',
+        'https://github.com/zsgwsjj/TwitterMediaHarvest?utm_source=popup&utm_medium=extension&utm_content=support-btn',
     },
   ])('appends utm params to $name', ({ url, medium, expected }) => {
     expect(
@@ -59,13 +59,13 @@ describe('makeIssueReportUrl', () => {
       name: 'missing version',
       env: { extensionVersion: '' },
       expected:
-        'https://github.com/EltonChou/TwitterMediaHarvest/issues/new?template=bug_report.yml',
+        'https://github.com/zsgwsjj/TwitterMediaHarvest/issues/new?template=bug_report.yml',
     },
     {
       name: 'version only',
       env: { extensionVersion: '4.5.15' },
       expected:
-        'https://github.com/EltonChou/TwitterMediaHarvest/issues/new?template=bug_report.yml&extension-version=4.5.15',
+        'https://github.com/zsgwsjj/TwitterMediaHarvest/issues/new?template=bug_report.yml&extension-version=4.5.15',
     },
     {
       name: 'full environment',
@@ -75,7 +75,7 @@ describe('makeIssueReportUrl', () => {
         os: 'win x86-64',
       },
       expected:
-        'https://github.com/EltonChou/TwitterMediaHarvest/issues/new?template=bug_report.yml&extension-version=4.5.15&browser=Chrome+131.0.0.0&os=win+x86-64',
+        'https://github.com/zsgwsjj/TwitterMediaHarvest/issues/new?template=bug_report.yml&extension-version=4.5.15&browser=Chrome+131.0.0.0&os=win+x86-64',
     },
   ])('builds issue form url with $name', ({ env, expected }) => {
     expect(makeIssueReportUrl(env)).toBe(expected)
